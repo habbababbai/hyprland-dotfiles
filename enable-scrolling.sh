@@ -52,31 +52,23 @@ if [[ "${1:-}" == --toshy ]]; then
     systemctl --user is-active --quiet toshy-config.service
 fi
 
-if [[ $(pkg-config --modversion hyprland 2>/dev/null || true) != 0.53.3 ]]; then
-    sudo apt-get --no-remove --no-upgrade install build-essential pkg-config git hyprland-dev
-fi
-if [[ $(pkg-config --modversion hyprland) != 0.53.3 ]]; then
-    printf 'Expected Ubuntu Hyprland 0.53.3 development headers.\n' >&2
-    exit 1
-fi
-
-if [[ $(hyprctl plugin list) != *hyprscrolling* ]]; then
+if [[ ! -f "$plugin" ]]; then
+    if [[ $(pkg-config --modversion hyprland 2>/dev/null || true) != 0.53.3 ]]; then
+        sudo apt-get --no-remove --no-upgrade install build-essential pkg-config git hyprland-dev
+    fi
+    if [[ $(pkg-config --modversion hyprland) != 0.53.3 ]]; then
+        printf 'Expected Ubuntu Hyprland 0.53.3 development headers.\n' >&2
+        exit 1
+    fi
     printf 'Building the pinned scrolling plugin against the installed Ubuntu headers.\n'
     git -C "$stage" init --quiet
     git -C "$stage" fetch --depth 1 "$repo_url" "$plugin_rev"
     git -C "$stage" checkout --quiet --detach FETCH_HEAD
     make -C "$stage/hyprscrolling" all
     install -D -m 755 -- "$stage/hyprscrolling/hyprscrolling.so" "$plugin"
-    hyprctl plugin load "$plugin"
 fi
-if [[ $(hyprctl plugin list) != *hyprscrolling* ]]; then
-    printf 'Hyprland did not load hyprscrolling. The layout config was not changed.\n' >&2
-    exit 1
-fi
-if [[ ! -f "$plugin" ]]; then
-    printf 'hyprscrolling was loaded by another installer. Unload it before using this installer.\n' >&2
-    exit 1
-fi
+install -m 755 -- "$repo_dir/start-scrolling.sh" "$plugin_dir/start-scrolling.sh"
+bash "$plugin_dir/start-scrolling.sh"
 
 backup=$(mktemp -d -- "$hypr_dir/scrolling-backup.XXXXXX")
 cp -a -- "$config" "$backup/"
@@ -88,6 +80,7 @@ if ! grep -Fxq -- "$source_line" "$config"; then
     printf '\n%s\n' "$source_line" >> "$config"
 fi
 hyprctl reload
+bash "$plugin_dir/start-scrolling.sh"
 if [[ "${1:-}" == --toshy ]] && ! cmp -s -- "$toshy" "$candidate"; then
     cp -a -- "$toshy" "$backup/"
     cat -- "$candidate" > "$toshy"
