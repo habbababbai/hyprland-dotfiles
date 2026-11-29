@@ -1,5 +1,5 @@
 * {
-    font-family: sans-serif;
+    font-family: sans-serif, "FiraCode Nerd Font Mono", "FontAwesome";
     font-size: 13px;
 }
 
@@ -29,7 +29,7 @@ window#waybar {
 #workspaces button:hover,
 #custom-windows:hover, #custom-mail:hover, #pulseaudio:hover,
 #idle_inhibitor:hover, #custom-clipboard:hover,
-#custom-notifications:hover, #custom-power:hover {
+#custom-notifications:hover, #custom-power:hover, #mpris:hover {
     background: rgba(201, 209, 217, 0.12);
 }
 
@@ -46,7 +46,18 @@ window#waybar {
 #custom-notifications { min-width: 28px; }
 #battery { min-width: 44px; }
 #custom-power { margin-right: 4px; font-size: 16px; }
-#mpris { color: #6ca4f8; }
+#mpris {
+    color: #6ca4f8;
+    background: rgba(108, 164, 248, 0.09);
+    border: 1px solid rgba(108, 164, 248, 0.17);
+    padding: 0 11px;
+}
+#mpris.paused { color: #8b949e; }
+#custom-windows, #custom-mail, #custom-clipboard,
+#idle_inhibitor, #custom-notifications, #custom-capture.idle, #custom-power {
+    color: #6ca4f8;
+}
+#tray { background: rgba(108, 164, 248, 0.07); }
 #idle_inhibitor.activated, #custom-notifications.dnd, #battery.warning { color: #e3b341; }
 #battery.critical, #custom-power:hover { color: #f78166; }
 #battery.charging { color: #56d364; }
@@ -59,7 +70,6 @@ tooltip {
 }
 
 #custom-capture {
-    min-width: 51px;
     padding: 0 7px;
     margin: 2px 0;
     border-radius: 8px;

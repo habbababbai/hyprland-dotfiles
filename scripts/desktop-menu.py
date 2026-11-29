@@ -94,6 +94,7 @@ def notification_status():
     print(json.dumps({
         "text": "DND" if dnd else "♢",
         "class": "dnd" if dnd else "normal",
+        "alt": "dnd" if dnd else "normal",
         "tooltip": "Notifications · Right click to toggle Do Not Disturb",
     }))
 
@@ -135,6 +136,39 @@ def notifications():
         run("makoctl", "dismiss", "--all")
 
 
+def spotify():
+    command = ("playerctl", "--player=spotify")
+    try:
+        status = read(*command, "status").strip()
+        shuffle = read(*command, "shuffle").strip()
+        repeat = read(*command, "loop").strip()
+    except subprocess.CalledProcessError:
+        choose("Spotify › ", ["Spotify playback is unavailable"])
+        return
+
+    actions = [
+        ("Pause" if status == "Playing" else "Play", ("play-pause",)),
+        ("Previous track", ("previous",)),
+        ("Next track", ("next",)),
+        ("Back 10 seconds", ("position", "10-")),
+        ("Forward 10 seconds", ("position", "10+")),
+        (f"Shuffle is {shuffle.lower()} · Toggle", ("shuffle", "Toggle")),
+        ("Repeat off", ("loop", "None")),
+        ("Repeat playlist", ("loop", "Playlist")),
+        ("Repeat track", ("loop", "Track")),
+    ]
+    rows = [
+        f"{label} (current)" if args == ("loop", repeat) else label
+        for label, args in actions
+    ]
+    selected = choose("Spotify › ", rows)
+    if selected is not None:
+        try:
+            run(*command, *actions[selected][1])
+        except subprocess.CalledProcessError:
+            run("notify-send", "Spotify", "That playback command is unavailable.")
+
+
 def clear_clipboard():
     if choose("Clear clipboard history? ", ["Cancel", "Clear history"]) == 1:
         run("cliphist", "wipe")
@@ -144,6 +178,7 @@ if __name__ == "__main__":
     actions = {
         "windows": windows,
         "mail": mail,
+        "spotify": spotify,
         "audio-outputs": audio_outputs,
         "notifications": notifications,
         "notification-status": notification_status,

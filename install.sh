@@ -45,7 +45,7 @@ if "$install_packages"; then
         hyprpaper hypridle hyprlock waybar fuzzel mako-notifier policykit-1-gnome \
         network-manager-applet blueman cliphist nwg-clipman pavucontrol pulseaudio-utils \
         pipewire-bin wireplumber wl-clipboard grim slurp wf-recorder xdg-user-dirs libnotify-bin playerctl ghostty nautilus \
-        ubuntu-wallpapers git python3
+        ubuntu-wallpapers fonts-font-awesome git python3
     bash "$repo_dir/install-dock.sh"
 fi
 
@@ -72,6 +72,16 @@ for filename in configs:
     config = Path(filename)
     config.write_text(config.read_text().replace("@WALLPAPER@", wallpaper))
 PY
+
+python3 - "$stage/waybar/config.jsonc" "$config_dir/waybar/icons" <<'RENDER_WAYBAR'
+import json
+from pathlib import Path
+import sys
+
+config = Path(sys.argv[1])
+path = json.dumps(str(Path(sys.argv[2]).absolute()))[1:-1]
+config.write_text(config.read_text().replace("@WAYBAR_ICONS@", path))
+RENDER_WAYBAR
 
 Hyprland --verify-config -c "$stage/hypr/hyprland.conf"
 

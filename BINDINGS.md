@@ -54,6 +54,7 @@
 | Volume | Left-click to switch output or open the mixer. Right-click to mute |
 | Coffee cup | Toggle Caffeinate. Amber means idle locking is paused |
 | Clipboard | Left-click for history. Right-click to clear it with confirmation |
+| Spotify track | Left-click for playback, shuffle and repeat. Middle-click to play or pause, right-click for next, scroll to seek by 10 seconds |
 | Capture | Screenshot or silently record a display, focused window region, or selection. Click **Rec** to stop |
 | Notifications | Left-click for active and recent notifications. Right-click to toggle Do Not Disturb |
 | Clock | Hover to see the calendar |

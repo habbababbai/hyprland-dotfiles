@@ -105,7 +105,8 @@ def capture_menu():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "status":
         active = recording()
-        print(json.dumps({"text": "● Rec" if active else "Capture", "class": "recording" if active else "idle"}))
+        state = "recording" if active else "idle"
+        print(json.dumps({"text": "Rec" if active else "Capture", "class": state, "alt": state}))
     else:
         try:
             capture_menu()

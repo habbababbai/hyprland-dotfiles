@@ -9,29 +9,67 @@
     "modules-right": ["tray", "custom/mail", "pulseaudio", "idle_inhibitor", "custom/clipboard", "custom/capture", "custom/notifications", "battery", "clock", "custom/power"],
     "hyprland/workspaces": {"on-click": "activate"},
     "custom/windows": {
-        "format": "▦", "tooltip-format": "Switch windows",
+        "format": "",
+        "tooltip-format": "Switch windows",
         "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" windows"
     },
-    "mpris": {"player": "spotify", "format": "{artist} · {title}", "format-paused": "Paused · {title}", "min-length": 32, "max-length": 32},
-    "tray": {"icon-size": 17, "spacing": 8, "show-passive-items": true},
+    "mpris": {
+        "player": "spotify",
+        "format": "{status_icon}  {artist} · {title}",
+        "max-length": 46,
+        "status-icons": {
+            "playing": "",
+            "paused": "",
+            "stopped": ""
+        },
+        "tooltip-format": "{artist} — {title}\nClick for controls · Middle click to play or pause\nRight click for next track · Scroll to seek",
+        "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" spotify",
+        "on-click-middle": "playerctl --player=spotify play-pause",
+        "on-click-right": "playerctl --player=spotify next",
+        "on-scroll-up": "playerctl --player=spotify position 10+",
+        "on-scroll-down": "playerctl --player=spotify position 10-"
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8,
+        "show-passive-items": true,
+        "icons": {
+            "spotify-client": "@WAYBAR_ICONS@/spotify.png",
+            "discord_status_icon_1": "@WAYBAR_ICONS@/discord.png",
+            "discord": "@WAYBAR_ICONS@/discord.png"
+        }
+    },
     "custom/mail": {
-        "format": "✉", "tooltip-format": "Open Thunderbird",
+        "format": "",
+        "tooltip-format": "Open Thunderbird",
         "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" mail"
     },
     "pulseaudio": {
-        "format": "Vol {volume}%", "format-muted": "Muted",
+        "format": "<span foreground=\"#6ca4f8\">{icon}</span>  {volume}%",
+        "format-muted": "  Muted",
         "tooltip-format": "Left click to switch output · Right click to mute",
         "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" audio-outputs",
-        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "format-icons": {
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        }
     },
     "idle_inhibitor": {
         "format": "{icon}",
-        "format-icons": {"activated": "☕", "deactivated": "☕"},
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        },
         "tooltip-format-activated": "Caffeinate is on · Click to restore idle locking",
         "tooltip-format-deactivated": "Caffeinate is off · Click to prevent idle locking"
     },
     "custom/clipboard": {
-        "format": "Clipboard", "tooltip-format": "Left click to browse · Right click to clear",
+        "format": "",
+        "tooltip-format": "Left click to browse · Right click to clear",
         "on-click": "nwg-clipman",
         "on-click-right": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" clear-clipboard"
     },
@@ -40,18 +78,47 @@
         "return-type": "json",
         "interval": 2,
         "tooltip-format": "Screenshot or record",
-        "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/capture.py\""
+        "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/capture.py\"",
+        "format-icons": {
+            "idle": "",
+            "recording": ""
+        },
+        "format": "{icon} {text}"
     },
     "custom/notifications": {
         "exec": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" notification-status",
-        "return-type": "json", "interval": 5,
+        "return-type": "json",
+        "interval": 5,
         "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" notifications",
-        "on-click-right": "makoctl mode -t do-not-disturb"
+        "on-click-right": "makoctl mode -t do-not-disturb",
+        "format-icons": {
+            "normal": "",
+            "dnd": ""
+        },
+        "format": "{icon}"
     },
-    "battery": {"format": "{capacity}%", "format-charging": "⚡ {capacity}%", "states": {"warning": 20, "critical": 10}},
-    "clock": {"format": "{:%a %d %b  %H:%M}", "tooltip-format": "<tt>{calendar}</tt>"},
+    "battery": {
+        "format": "<span foreground=\"#6ca4f8\">{icon}</span>  {capacity}%",
+        "format-charging": "  {capacity}%",
+        "states": {
+            "warning": 20,
+            "critical": 10
+        },
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            ""
+        ]
+    },
+    "clock": {
+        "format": "<span foreground=\"#6ca4f8\"></span>  {:%a %d %b  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
     "custom/power": {
-        "format": "⏻", "tooltip-format": "Power options",
+        "format": "",
+        "tooltip-format": "Power options",
         "on-click": "bash \"$HOME/.local/share/hyprland-desktop/scripts/power-menu.sh\""
     }
 }
