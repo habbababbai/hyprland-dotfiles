@@ -1,8 +1,8 @@
 max-history=40
 font=sans-serif 11
-background-color=#111827
+background-color=#172744e3
 text-color=#d9d0bf
-border-color=#354967
+border-color=#89add7
 border-size=1
 border-radius=12
 default-timeout=5000
