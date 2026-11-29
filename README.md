@@ -43,3 +43,7 @@ Save your work and log out. Select **Hyprland** in the login-screen session menu
 ## Optional scrolling layout
 
 On Hyprland 0.53.3, run `bash enable-scrolling.sh` from an active Hyprland session. It builds the pinned upstream plugin if needed. At login, Hyprland starts in Dwindle and switches to scrolling once it sees an active display and loads the plugin. Config reloads restore scrolling when the plugin is loaded. To disable scrolling, remove the `source = scrolling.conf` line from your Hyprland config. Hyprland 0.54 and later ship a native scrolling layout.
+
+## License
+
+The original dotfiles, scripts, and artwork are available under the [MIT License](LICENSE). See [Third-party notices](THIRD_PARTY_NOTICES.md) for upstream credits and license terms.
