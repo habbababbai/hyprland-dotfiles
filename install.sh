@@ -63,17 +63,14 @@ elif [[ -f "$config_dir/hypr/wallpaper" ]]; then
 else
     wallpaper="$default_wallpaper"
 fi
-python3 - "$wallpaper" "$config_dir/hypr/lock-wallpaper.jpg" "$stage/hypr" <<'PY'
+python3 - "$wallpaper" "$stage/hypr" <<'PY'
 from pathlib import Path
 import sys
 
-wallpaper, lock_wallpaper, hypr_dir = sys.argv[1:]
-for filename, placeholder, image in (
-    ("hyprpaper.conf", "@WALLPAPER@", wallpaper),
-    ("hyprlock.conf", "@LOCK_WALLPAPER@", lock_wallpaper),
-):
+wallpaper, hypr_dir = sys.argv[1:]
+for filename in ("hyprpaper.conf", "hyprlock.conf"):
     config = Path(hypr_dir) / filename
-    config.write_text(config.read_text().replace(placeholder, image))
+    config.write_text(config.read_text().replace("@WALLPAPER@", wallpaper))
 PY
 
 python3 - "$stage/waybar/config.jsonc" "$config_dir/waybar/icons" <<'RENDER_WAYBAR'
