@@ -63,7 +63,7 @@
 
 ## Optional scrolling layout
 
-Run `bash enable-scrolling.sh` from a Hyprland 0.53.3 session to add the official scrolling plugin. With the existing OmniWM Toshy keymap, run the same installer with `--toshy` to use physical Control+Option. New columns use 85% of the display width. Your normal left and right focus bindings bring the next column into view.
+Run `bash enable-scrolling.sh` from a Hyprland 0.53.3 session to add the official scrolling plugin. With the existing OmniWM Toshy keymap, run the same installer with `--toshy` to use physical Control+Option. New columns use 85% of the display width. Super+Left/Right and the OmniWM Option+Left/Right shortcuts focus the adjacent column and stop at the ends.
 
 | Shortcut | Action |
 | --- | --- |

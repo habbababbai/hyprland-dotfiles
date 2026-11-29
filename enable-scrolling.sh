@@ -52,6 +52,10 @@ if [[ "${1:-}" == --toshy ]]; then
     systemctl --user is-active --quiet toshy-config.service
 fi
 
+if ! command -v jq >/dev/null; then
+    sudo apt-get --no-remove --no-upgrade install jq
+fi
+
 if [[ ! -f "$plugin" ]]; then
     if [[ $(pkg-config --modversion hyprland 2>/dev/null || true) != 0.53.3 ]]; then
         sudo apt-get --no-remove --no-upgrade install build-essential pkg-config git hyprland-dev
@@ -68,6 +72,7 @@ if [[ ! -f "$plugin" ]]; then
     install -D -m 755 -- "$stage/hyprscrolling/hyprscrolling.so" "$plugin"
 fi
 install -m 755 -- "$repo_dir/start-scrolling.sh" "$plugin_dir/start-scrolling.sh"
+install -m 755 -- "$repo_dir/scripts/focus-column.sh" "$plugin_dir/focus-column.sh"
 bash "$plugin_dir/start-scrolling.sh"
 
 backup=$(mktemp -d -- "$hypr_dir/scrolling-backup.XXXXXX")
