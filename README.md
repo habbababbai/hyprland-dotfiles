@@ -2,6 +2,20 @@
 
 A dark desktop with slate-blue Waybar, window borders, Fuzzel, and Mako, an auto-hiding dock, and matching GTK and Ghostty chrome. See the [binding guide](BINDINGS.md) for keyboard and bar controls.
 
+## Screenshots
+
+**Desktop** · Waybar, the focused-window gradient, Ghostty, and Files with sample folders.
+
+![Hyprland desktop with a slate-blue Waybar and sample Ghostty and Files windows](docs/screenshots/desktop.png)
+
+**Power menu** · Midnight blue and Fira Code, shared with the app launcher.
+
+![Fuzzel power menu showing Lock, Suspend, Log out, Restart, and Power off](docs/screenshots/power-menu.png)
+
+**Lock wallpaper** · Matrix-style characters in the desktop palette, with a dark center for Hyprlock’s clock and password prompt.
+
+![Matrix-style wallpaper with falling slate-blue, mint, and lilac characters](config/hypr/lock-wallpaper.jpg)
+
 ## Install
 
 Use Ubuntu 26.04 LTS with the Universe repository enabled. The configuration was validated with Hyprland 0.53.3 and targets its hyprlang syntax.
@@ -18,7 +32,8 @@ Save your work and log out. Select **Hyprland** in the login-screen session menu
 
 ## Personalize
 
-- To bring the same wallpaper to another machine, copy the image separately and run `bash install.sh --wallpaper /path/to/image.jpg`. Hyprlock uses the same image behind the clock and password field. The dark Ubuntu wallpaper is the default. The installer keeps a private local copy of any image you choose.
+- To bring the same wallpaper to another machine, copy the image separately and run `bash install.sh --wallpaper /path/to/image.jpg`. The dark Ubuntu wallpaper is the default. The installer keeps a private local copy of any image you choose.
+- Hyprlock uses the included Matrix-style wallpaper. The lock screen, Waybar, Fuzzel, and notifications use Fira Code, with Nerd Font glyphs when available.
 - Put monitor layout, scaling, and local key overrides in `${XDG_CONFIG_HOME:-$HOME/.config}/hypr/local.conf`. Use `hyprctl monitors all` to find your outputs.
 - Dark-mode GTK 4 apps use the included GitHub Dark palette for toolbars, tabs, and sidebars. The stylesheet applies to dark GTK 4 apps in other sessions too.
 - The included Ghostty config uses compact tabs in the title bar. For an existing Ghostty setup, merge these GTK appearance settings into your config.

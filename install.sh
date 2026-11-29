@@ -45,7 +45,7 @@ if "$install_packages"; then
         hyprpaper hypridle hyprlock waybar fuzzel mako-notifier policykit-1-gnome \
         network-manager-applet blueman cliphist nwg-clipman pavucontrol pulseaudio-utils \
         pipewire-bin wireplumber wl-clipboard grim slurp wf-recorder xdg-user-dirs libnotify-bin playerctl ghostty nautilus \
-        ubuntu-wallpapers fonts-font-awesome git python3
+        ubuntu-wallpapers fonts-font-awesome fonts-firacode git python3
     bash "$repo_dir/install-dock.sh"
 fi
 
@@ -63,14 +63,17 @@ elif [[ -f "$config_dir/hypr/wallpaper" ]]; then
 else
     wallpaper="$default_wallpaper"
 fi
-python3 - "$wallpaper" "$stage/hypr/hyprpaper.conf" "$stage/hypr/hyprlock.conf" <<'PY'
+python3 - "$wallpaper" "$config_dir/hypr/lock-wallpaper.jpg" "$stage/hypr" <<'PY'
 from pathlib import Path
 import sys
 
-wallpaper, *configs = sys.argv[1:]
-for filename in configs:
-    config = Path(filename)
-    config.write_text(config.read_text().replace("@WALLPAPER@", wallpaper))
+wallpaper, lock_wallpaper, hypr_dir = sys.argv[1:]
+for filename, placeholder, image in (
+    ("hyprpaper.conf", "@WALLPAPER@", wallpaper),
+    ("hyprlock.conf", "@LOCK_WALLPAPER@", lock_wallpaper),
+):
+    config = Path(hypr_dir) / filename
+    config.write_text(config.read_text().replace(placeholder, image))
 PY
 
 python3 - "$stage/waybar/config.jsonc" "$config_dir/waybar/icons" <<'RENDER_WAYBAR'
