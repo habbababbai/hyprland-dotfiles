@@ -1,0 +1,14 @@
+max-history=40
+font=sans-serif 11
+background-color=#101216
+text-color=#c9d1d9
+border-color=#3b5070
+border-size=1
+border-radius=12
+default-timeout=5000
+
+[mode=do-not-disturb]
+invisible=1
+
+[urgency=critical]
+border-color=#f78166

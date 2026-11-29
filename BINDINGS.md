@@ -1,0 +1,70 @@
+# Keybindings
+
+**Super** is the key Hyprland sees as the logo modifier, typically **Windows** or **Command**. These are the bindings shipped by the repository. Local overrides and keyboard remappers can change the physical keys.
+
+## Apps and desktop controls
+
+| Shortcut | Action |
+| --- | --- |
+| Super+Enter | Open Ghostty |
+| Super+Space or Super+D | Open Fuzzel |
+| Super+C | Open VS Code |
+| Super+S | Open Spotify |
+| Super+E | Open Files |
+| Super+L | Lock the session |
+| Super+Shift+E | Open the power menu |
+| Super+Shift+V | Browse clipboard history |
+| Super+Shift+Tab | Search and focus windows across monitors and workspaces |
+| Print or Super+Shift+S | Select an area and copy a screenshot |
+
+## Windows and workspaces
+
+| Shortcut | Action |
+| --- | --- |
+| Super+Q | Close the focused window |
+| Super+F | Toggle fullscreen |
+| Super+V | Toggle floating |
+| Super+Left / Right / Up / Down | Focus a window in that direction |
+| Super+Left mouse drag | Move a window |
+| Super+Right mouse drag | Resize a window |
+| Super+1 through Super+9 | Switch to that workspace |
+| Super+Shift+1 through Super+Shift+9 | Move the focused window to that workspace and follow it |
+
+## Media keys
+
+| Key | Action |
+| --- | --- |
+| Play/Pause | Toggle Spotify playback |
+| Next track | Skip to the next Spotify track |
+| Previous track | Go to the previous Spotify track |
+| Volume Up / Down | Change output volume by 5 percentage points |
+| Mute | Toggle output mute |
+
+## Waybar and dock
+
+| Control | Action |
+| --- | --- |
+| Workspace number | Switch to that workspace |
+| Window picker | Search open windows |
+| Tray | Open Wi-Fi, Bluetooth, or a running app's tray menu |
+| Mail | Open or focus Thunderbird |
+| Volume | Left-click to switch output or open the mixer. Right-click to mute |
+| Coffee cup | Toggle Caffeinate. Amber means idle locking is paused |
+| Clipboard | Left-click for history. Right-click to clear it with confirmation |
+| Capture | Screenshot or silently record a display, focused window region, or selection. Click **Rec** to stop |
+| Notifications | Left-click for active and recent notifications. Right-click to toggle Do Not Disturb |
+| Clock | Hover to see the calendar |
+| Power | Open Lock, Suspend, Log out, Restart, and Power off |
+| Bottom center edge | Reveal the auto-hiding dock |
+
+## Optional scrolling layout
+
+Run `bash enable-scrolling.sh` from a Hyprland 0.53.3 session to add the official scrolling plugin. With the existing OmniWM Toshy keymap, run the same installer with `--toshy` to use physical Control+Option. New columns use 85% of the display width. Your normal left and right focus bindings bring the next column into view.
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl+Alt+Minus | Narrow the focused column by 10% of the display width |
+| Ctrl+Alt+Equals | Widen the focused column by 10% of the display width |
+| Ctrl+Alt+Shift+Equals | Reset the focused column to 85% of the display width |
+
+To set an exact width of 70% from a terminal, run `hyprctl dispatch layoutmsg 'colresize 0.70'`. Width changes apply to the whole column if windows are stacked together. To resize a floating window, use Super+right mouse drag.

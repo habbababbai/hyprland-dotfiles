@@ -1,0 +1,29 @@
+# Hyprland desktop for Ubuntu
+
+A GitHub Dark desktop with a frosted Waybar, an auto-hiding dock, and matching Fuzzel, Mako, Hyprlock, and Ghostty colors. See the [binding guide](BINDINGS.md) for keyboard and bar controls.
+
+## Install
+
+Use Ubuntu 26.04 LTS with the Universe repository enabled. The configuration was validated with Hyprland 0.53.3 and targets its hyprlang syntax.
+
+Clone or copy this directory anywhere, then run as your desktop user.
+
+```bash
+bash install.sh
+```
+
+The installer uses APT for the desktop packages, builds the pinned dock release if the dock is missing, and backs up replaced configs under your config directory. Your existing Ghostty settings and Hyprland `local.conf` are preserved. Use `--config-only` if all dependencies are already installed.
+
+Save your work and log out. Select **Hyprland** in the login-screen session menu and sign in.
+
+## Personalize
+
+- To bring the same wallpaper to another machine, copy the image separately and run `bash install.sh --wallpaper /path/to/image.jpg`. The dark Ubuntu wallpaper is the default. The installer keeps a private local copy of any image you choose.
+- Put monitor layout, scaling, and local key overrides in `${XDG_CONFIG_HOME:-$HOME/.config}/hypr/local.conf`. Use `hyprctl monitors all` to find your outputs.
+- If you already use Ghostty, select `theme = GitHub-Dark` in its config to use the included palette.
+- Slack, Discord, Thunderbird, Spotify, and VS Code are optional apps. Install them separately if you use their controls or shortcuts. Slack and Discord appear when their clients publish tray indicators. The Mail button opens or focuses Thunderbird.
+- The included shortcuts run directly in Hyprland. Toshy mappings and machine-specific monitor assignments can be added locally.
+
+## Optional scrolling layout
+
+On Hyprland 0.53.3, run `bash enable-scrolling.sh` from an active Hyprland session. It installs build dependencies, builds the pinned upstream plugin against Ubuntu’s installed Hyprland headers, and enables scrolling across tiled workspaces. To return to Dwindle, remove `source = scrolling.conf` from your installed `hyprland.conf` and run `hyprctl reload`. Hyprland 0.54 and later ship a native scrolling layout.

@@ -1,0 +1,68 @@
+* {
+    font-family: sans-serif;
+    font-size: 13px;
+}
+
+window#waybar {
+    background: rgba(16, 18, 22, 0.73);
+    color: #c9d1d9;
+    border: 1px solid rgba(201, 209, 217, 0.16);
+    border-radius: 13px;
+}
+
+#workspaces button {
+    color: #c9d1d9;
+    padding: 0 8px;
+    margin: 3px 1px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    box-shadow: none;
+    transition: none;
+}
+
+#workspaces button.active {
+    color: #c9d1d9;
+    background: #3b5070;
+    border-color: rgba(108, 164, 248, 0.4);
+}
+
+#workspaces button:hover,
+#custom-windows:hover, #custom-mail:hover, #pulseaudio:hover,
+#idle_inhibitor:hover, #custom-clipboard:hover,
+#custom-notifications:hover, #custom-power:hover {
+    background: rgba(201, 209, 217, 0.12);
+}
+
+#tray, #mpris, #pulseaudio, #battery, #clock,
+#custom-windows, #custom-mail, #idle_inhibitor,
+#custom-clipboard, #custom-notifications, #custom-power {
+    padding: 0 7px;
+    margin: 2px 0;
+    border-radius: 8px;
+}
+
+#clock { min-width: 118px; margin-right: 2px; }
+#pulseaudio { min-width: 52px; }
+#custom-notifications { min-width: 28px; }
+#battery { min-width: 44px; }
+#custom-power { margin-right: 4px; font-size: 16px; }
+#mpris { color: #6ca4f8; }
+#idle_inhibitor.activated, #custom-notifications.dnd, #battery.warning { color: #e3b341; }
+#battery.critical, #custom-power:hover { color: #f78166; }
+#battery.charging { color: #56d364; }
+
+tooltip {
+    background: #101216;
+    color: #c9d1d9;
+    border: 1px solid #3b5070;
+    border-radius: 8px;
+}
+
+#custom-capture {
+    min-width: 51px;
+    padding: 0 7px;
+    margin: 2px 0;
+    border-radius: 8px;
+}
+#custom-capture:hover { background: rgba(201, 209, 217, 0.12); }
+#custom-capture.recording { color: #f78166; }

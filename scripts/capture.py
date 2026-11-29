@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+import json
+import os
+import subprocess
+import sys
+import time
+import uuid
+from datetime import datetime
+from pathlib import Path
+
+from runpy import run_path
+
+
+helpers = run_path(str(Path(__file__).with_name("desktop-menu.py")))
+choose, read, run = (helpers[name] for name in ("choose", "read", "run"))
+
+
+UNIT = "hyprland-capture.service"
+
+
+def recording():
+    state = subprocess.run(
+        ["systemctl", "--user", "show", UNIT, "--property=ActiveState", "--value"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return state.stdout.strip() in {"active", "activating", "deactivating"}
+
+
+def notify(message):
+    subprocess.run(["notify-send", "Screen Capture", message], check=False)
+
+
+def target(scope, monitors, window):
+    if scope == "Selection":
+        result = subprocess.run(["slurp"], capture_output=True, text=True, check=False)
+        geometry = result.stdout.strip()
+        return ("-g", geometry) if result.returncode == 0 and geometry else None
+
+    if scope == "Window":
+        if not window or not window.get("mapped"):
+            notify("Focus a window before opening the capture menu.")
+            return None
+        x, y = window["at"]
+        width, height = window["size"]
+        return ("-g", f"{x},{y} {width}x{height}")
+
+    index = choose("Display › ", [monitor["name"] for monitor in monitors]) if len(monitors) > 1 else 0
+    if index is not None and monitors:
+        return ("-o", monitors[index]["name"])
+    return None
+
+
+def destination(video):
+    kind, fallback, extension = ("VIDEOS", "Videos", "mp4") if video else ("PICTURES", "Pictures", "png")
+    directory = read("xdg-user-dir", kind).strip()
+    folder = (Path(directory) if directory else Path.home() / fallback) / "Captures"
+    folder.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    return folder / f"{stamp}_{uuid.uuid4().hex[:8]}.{extension}"
+
+
+def capture_menu():
+    if recording():
+        if choose("Recording › ", ["Stop recording", "Keep recording"]) == 0:
+            run("systemctl", "--user", "stop", UNIT)
+            notify("Recording saved in Videos/Captures.")
+        return
+
+    window = json.loads(read("hyprctl", "-j", "activewindow"))
+    monitors = json.loads(read("hyprctl", "-j", "monitors"))
+    scopes = ["Display", "Window", "Selection"]
+    actions = [f"Screenshot · {scope}" for scope in scopes] + [f"Record · {scope}" for scope in scopes]
+    index = choose("Screen Capture › ", actions)
+    if index is None:
+        return
+
+    video = index >= len(scopes)
+    options = target(scopes[index % len(scopes)], monitors, window)
+    if options is None:
+        return
+    path = destination(video)
+    time.sleep(0.25)
+
+    if video:
+        run(
+            "systemd-run", "--user", "--quiet", "--collect", "--unit", UNIT,
+            "--service-type=exec", "--property=KillSignal=SIGINT",
+            "--setenv", f'WAYLAND_DISPLAY={os.environ["WAYLAND_DISPLAY"]}',
+            "wf-recorder", *options, "-f", str(path),
+        )
+    else:
+        run("grim", *options, str(path))
+        with path.open("rb") as image:
+            subprocess.run(["wl-copy", "--type", "image/png"], stdin=image, check=True)
+        notify(f"Copied to clipboard and saved to {path}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "status":
+        active = recording()
+        print(json.dumps({"text": "● Rec" if active else "Capture", "class": "recording" if active else "idle"}))
+    else:
+        try:
+            capture_menu()
+        except (OSError, subprocess.CalledProcessError) as error:
+            notify(f"Capture failed: {error}")
+            raise SystemExit(1) from error
