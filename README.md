@@ -1,6 +1,6 @@
 # Hyprland desktop for Ubuntu
 
-A GitHub Dark desktop with a frosted Waybar, an auto-hiding dock, and matching Fuzzel, Mako, Hyprlock, and Ghostty colors. See the [binding guide](BINDINGS.md) for keyboard and bar controls.
+A dark desktop with slate-blue Waybar, window borders, Fuzzel, and Mako, an auto-hiding dock, and matching GTK and Ghostty chrome. See the [binding guide](BINDINGS.md) for keyboard and bar controls.
 
 ## Install
 

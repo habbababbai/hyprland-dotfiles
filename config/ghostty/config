@@ -1,8 +1,8 @@
 theme = GitHub-Dark
 font-size = 12
 window-theme = ghostty
-window-titlebar-background = #101216
-window-titlebar-foreground = #c9d1d9
+window-titlebar-background = #111827
+window-titlebar-foreground = #d9d0bf
 gtk-titlebar-style = tabs
 gtk-wide-tabs = false
 gtk-toolbar-style = raised-border

@@ -35,6 +35,7 @@
         "show-passive-items": true,
         "icons": {
             "spotify-client": "@WAYBAR_ICONS@/spotify.png",
+            "blueman": "@WAYBAR_ICONS@/bluetooth.png",
             "discord_status_icon_1": "@WAYBAR_ICONS@/discord.png",
             "discord": "@WAYBAR_ICONS@/discord.png"
         }
@@ -45,7 +46,7 @@
         "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" mail"
     },
     "pulseaudio": {
-        "format": "<span foreground=\"#6ca4f8\">{icon}</span>  {volume}%",
+        "format": "<span foreground=\"#89add7\">{icon}</span>  {volume}%",
         "format-muted": "  Muted",
         "tooltip-format": "Left click to switch output · Right click to mute",
         "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" audio-outputs",
@@ -98,7 +99,7 @@
         "format": "{icon}"
     },
     "battery": {
-        "format": "<span foreground=\"#6ca4f8\">{icon}</span>  {capacity}%",
+        "format": "<span foreground=\"#a8c9ae\">{icon}</span>  {capacity}%",
         "format-charging": "  {capacity}%",
         "states": {
             "warning": 20,
@@ -113,7 +114,7 @@
         ]
     },
     "clock": {
-        "format": "<span foreground=\"#6ca4f8\"></span>  {:%a %d %b  %H:%M}",
+        "format": "<span foreground=\"#ddb984\"></span>  {:%a %d %b  %H:%M}",
         "tooltip-format": "<tt>{calendar}</tt>"
     },
     "custom/power": {

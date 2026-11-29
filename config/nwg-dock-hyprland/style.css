@@ -3,8 +3,8 @@ window {
 }
 
 #box {
-    background: rgba(16, 18, 22, 0.62);
-    border: 1px solid rgba(201, 209, 217, 0.21);
+    background: rgba(17, 24, 39, 0.62);
+    border: 1px solid rgba(217, 208, 191, 0.21);
     border-radius: 18px;
     padding: 7px 9px;
 }
@@ -16,13 +16,13 @@ button {
     border-radius: 11px;
     padding: 5px;
     margin: 0 2px;
-    color: #c9d1d9;
+    color: #d9d0bf;
 }
 
 button:hover {
-    background: rgba(108, 164, 248, 0.17);
+    background: rgba(137, 173, 215, 0.17);
 }
 
 #active {
-    border-bottom-color: #6ca4f8;
+    border-bottom-color: #89add7;
 }

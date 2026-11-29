@@ -4,14 +4,14 @@
 }
 
 window#waybar {
-    background: rgba(16, 18, 22, 0.73);
-    color: #c9d1d9;
-    border: 1px solid rgba(201, 209, 217, 0.16);
+    background: rgba(17, 24, 39, 0.87);
+    color: #d9d0bf;
+    border: 1px solid rgba(217, 208, 191, 0.16);
     border-radius: 13px;
 }
 
 #workspaces button {
-    color: #c9d1d9;
+    color: #d9d0bf;
     padding: 0 8px;
     margin: 3px 1px;
     border-radius: 8px;
@@ -21,16 +21,16 @@ window#waybar {
 }
 
 #workspaces button.active {
-    color: #c9d1d9;
-    background: #3b5070;
-    border-color: rgba(108, 164, 248, 0.4);
+    color: #d9d0bf;
+    background: #354967;
+    border-color: rgba(137, 173, 215, 0.4);
 }
 
 #workspaces button:hover,
 #custom-windows:hover, #custom-mail:hover, #pulseaudio:hover,
 #idle_inhibitor:hover, #custom-clipboard:hover,
 #custom-notifications:hover, #custom-power:hover, #mpris:hover {
-    background: rgba(201, 209, 217, 0.12);
+    background: rgba(217, 208, 191, 0.12);
 }
 
 #tray, #mpris, #pulseaudio, #battery, #clock,
@@ -47,25 +47,26 @@ window#waybar {
 #battery { min-width: 44px; }
 #custom-power { margin-right: 4px; font-size: 16px; }
 #mpris {
-    color: #6ca4f8;
-    background: rgba(108, 164, 248, 0.09);
-    border: 1px solid rgba(108, 164, 248, 0.17);
+    color: #89add7;
+    background: rgba(137, 173, 215, 0.09);
+    border: 1px solid rgba(137, 173, 215, 0.17);
     padding: 0 11px;
 }
-#mpris.paused { color: #8b949e; }
-#custom-windows, #custom-mail, #custom-clipboard,
-#idle_inhibitor, #custom-notifications, #custom-capture.idle, #custom-power {
-    color: #6ca4f8;
-}
-#tray { background: rgba(108, 164, 248, 0.07); }
-#idle_inhibitor.activated, #custom-notifications.dnd, #battery.warning { color: #e3b341; }
-#battery.critical, #custom-power:hover { color: #f78166; }
-#battery.charging { color: #56d364; }
+#mpris.paused { color: #a3acbd; }
+#custom-windows, #custom-power { color: #89add7; }
+#custom-mail, #custom-capture.idle { color: #dcb0c7; }
+#custom-clipboard { color: #b9afe0; }
+#idle_inhibitor { color: #a8c9ae; }
+#custom-notifications { color: #d5c6a2; }
+#tray { background: rgba(137, 173, 215, 0.07); }
+#idle_inhibitor.activated, #custom-notifications.dnd, #battery.warning { color: #ddb984; }
+#battery.critical, #custom-power:hover { color: #e38c7c; }
+#battery.charging { color: #a6cba1; }
 
 tooltip {
-    background: #101216;
-    color: #c9d1d9;
-    border: 1px solid #3b5070;
+    background: #111827;
+    color: #d9d0bf;
+    border: 1px solid #354967;
     border-radius: 8px;
 }
 
@@ -74,5 +75,5 @@ tooltip {
     margin: 2px 0;
     border-radius: 8px;
 }
-#custom-capture:hover { background: rgba(201, 209, 217, 0.12); }
-#custom-capture.recording { color: #f78166; }
+#custom-capture:hover { background: rgba(217, 208, 191, 0.12); }
+#custom-capture.recording { color: #e38c7c; }
