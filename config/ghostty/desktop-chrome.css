@@ -1,0 +1,23 @@
+/* Ghostty's GTK header and tabs use the same opaque surfaces as the desktop. */
+window.window headerbar,
+window.window tabbar .box {
+    background-color: #101216;
+    background-image: none;
+    color: #c9d1d9;
+}
+
+window.window tabbar tab {
+    border-radius: 6px;
+    color: #8b949e;
+}
+
+window.window tabbar tab:hover {
+    background-color: #161b22;
+    color: #c9d1d9;
+}
+
+window.window tabbar tab:selected {
+    background-color: #25364e;
+    color: #c9d1d9;
+    box-shadow: inset 0 -2px #6ca4f8;
+}
