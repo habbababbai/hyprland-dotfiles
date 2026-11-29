@@ -72,3 +72,5 @@ Run `bash enable-scrolling.sh` from a Hyprland 0.53.3 session to add the officia
 | Ctrl+Alt+Shift+Equals | Reset the focused column to 85% of the display width |
 
 To set an exact width of 70% from a terminal, run `hyprctl dispatch layoutmsg 'colresize 0.70'`. Width changes apply to the whole column if windows are stacked together. To resize a floating window, use Super+right mouse drag.
+
+With the OmniWM Toshy keymap, Option+Shift+Left/Right moves the focused window horizontally and can split it out of a vertical stack.
