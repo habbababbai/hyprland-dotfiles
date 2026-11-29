@@ -18,9 +18,10 @@ Save your work and log out. Select **Hyprland** in the login-screen session menu
 
 ## Personalize
 
-- To bring the same wallpaper to another machine, copy the image separately and run `bash install.sh --wallpaper /path/to/image.jpg`. The dark Ubuntu wallpaper is the default. The installer keeps a private local copy of any image you choose.
+- To bring the same wallpaper to another machine, copy the image separately and run `bash install.sh --wallpaper /path/to/image.jpg`. Hyprlock uses the same image behind the clock and password field. The dark Ubuntu wallpaper is the default. The installer keeps a private local copy of any image you choose.
 - Put monitor layout, scaling, and local key overrides in `${XDG_CONFIG_HOME:-$HOME/.config}/hypr/local.conf`. Use `hyprctl monitors all` to find your outputs.
-- If you already use Ghostty, select `theme = GitHub-Dark` in its config to use the included palette.
+- Dark-mode GTK 4 apps use the included GitHub Dark palette for toolbars, tabs, and sidebars. The stylesheet applies to dark GTK 4 apps in other sessions too.
+- The included Ghostty config uses compact tabs in the title bar. For an existing Ghostty setup, merge these GTK appearance settings into your config.
 - Slack, Discord, Thunderbird, Spotify, and VS Code are optional apps. Install them separately if you use their controls or shortcuts. Slack and Discord appear when their clients publish tray indicators. The Mail button opens or focuses Thunderbird.
 - The included shortcuts run directly in Hyprland. Toshy mappings and machine-specific monitor assignments can be added locally.
 

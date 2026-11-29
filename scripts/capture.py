@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -84,11 +85,15 @@ def capture_menu():
     time.sleep(0.25)
 
     if video:
+        recorder = shutil.which("wf-recorder") or shutil.which(str(Path.home() / ".local/bin/wf-recorder"))
+        if recorder is None:
+            notify("Recording requires wf-recorder.")
+            return
         run(
             "systemd-run", "--user", "--quiet", "--collect", "--unit", UNIT,
             "--service-type=exec", "--property=KillSignal=SIGINT",
             "--setenv", f'WAYLAND_DISPLAY={os.environ["WAYLAND_DISPLAY"]}',
-            "wf-recorder", *options, "-f", str(path),
+            recorder, *options, "-f", str(path),
         )
     else:
         run("grim", *options, str(path))

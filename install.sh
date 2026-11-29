@@ -63,12 +63,14 @@ elif [[ -f "$config_dir/hypr/wallpaper" ]]; then
 else
     wallpaper="$default_wallpaper"
 fi
-python3 - "$stage/hypr/hyprpaper.conf" "$wallpaper" <<'PY'
+python3 - "$wallpaper" "$stage/hypr/hyprpaper.conf" "$stage/hypr/hyprlock.conf" <<'PY'
 from pathlib import Path
 import sys
 
-config = Path(sys.argv[1])
-config.write_text(config.read_text().replace("@WALLPAPER@", sys.argv[2]))
+wallpaper, *configs = sys.argv[1:]
+for filename in configs:
+    config = Path(filename)
+    config.write_text(config.read_text().replace("@WALLPAPER@", wallpaper))
 PY
 
 Hyprland --verify-config -c "$stage/hypr/hyprland.conf"

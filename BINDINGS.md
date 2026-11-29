@@ -22,6 +22,9 @@
 | Shortcut | Action |
 | --- | --- |
 | Super+Q | Close the focused window |
+| Option+Shift+F (Alt+Shift+F) | Toggle floating for the focused window |
+| Option+Shift+H (Alt+Shift+H) | Send the focused window to the hidden workspace |
+| Super+Shift+H | Show or dismiss the hidden workspace |
 | Super+F | Toggle fullscreen |
 | Super+V | Toggle floating |
 | Super+Left / Right / Up / Down | Focus a window in that direction |
