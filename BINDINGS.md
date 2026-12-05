@@ -30,6 +30,8 @@
 | Super+Left / Right / Up / Down | Focus a window in that direction |
 | Super+Shift+Left / Right | Snap the only tiled window on the workspace to that half of the screen |
 | Super+Shift+Down | Return a snapped window to tiling |
+| Physical Ctrl+Shift+Left / Right (Toshy physical-Control keymap) | Snap a lone tiled window or move it between existing columns |
+| Physical Ctrl+Shift+Up / Down (same Toshy keymap) | Grow or shrink a snapped window by 10% of usable screen height, or move an unsnapped window |
 | Super+Left mouse drag | Move a window |
 | Super+Right mouse drag | Resize a window |
 | Super+1 through Super+9 | Switch to that workspace |

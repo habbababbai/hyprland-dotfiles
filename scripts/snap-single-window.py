@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Snap a workspace's only tiled window to one half of its monitor."""
+"""Snap and resize a workspace's only tiled window."""
 
 import argparse
 import json
@@ -8,6 +8,12 @@ import subprocess
 
 
 TAG = "desktop-half-snap"
+MOVE_FALLBACKS = {
+    "left": "layoutmsg movewindowto l",
+    "right": "layoutmsg movewindowto r",
+    "taller": "movewindow u",
+    "shorter": "movewindow d",
+}
 
 
 def query(command):
@@ -26,8 +32,11 @@ def dispatch(*commands):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("placement", choices=("left", "right", "restore"))
-    placement = parser.parse_args().placement
+    parser.add_argument("placement", choices=(*MOVE_FALLBACKS, "restore"))
+    parser.add_argument("--move-if-unavailable", action="store_true",
+                        help="use the original move action when snapping or resizing does not apply")
+    options = parser.parse_args()
+    placement = options.placement
 
     window = query("activewindow")
     address = window.get("address", "")
@@ -39,14 +48,23 @@ def main():
         if snapped:
             dispatch(f"settiled {target}", f"tagwindow -{TAG} {target}")
         return
-    if window["floating"] and not snapped:
-        return
-
-    workspace_id = window["workspace"]["id"]
-    if any(client["address"] != address and client["mapped"] and not client["hidden"]
-           and not client["floating"] and client["workspace"]["id"] == workspace_id
-           for client in query("clients")):
-        return
+    resize = placement in ("taller", "shorter")
+    if resize:
+        if not (snapped and window["floating"]):
+            if options.move_if_unavailable:
+                dispatch(MOVE_FALLBACKS[placement])
+            return
+    else:
+        workspace_id = window["workspace"]["id"]
+        has_other_tiles = any(
+            client["address"] != address and client["mapped"] and not client["hidden"]
+            and not client["floating"] and client["workspace"]["id"] == workspace_id
+            for client in query("clients")
+        )
+        if has_other_tiles or (window["floating"] and not snapped):
+            if options.move_if_unavailable:
+                dispatch(MOVE_FALLBACKS[placement])
+            return
 
     monitor = next((item for item in query("monitors") if item["id"] == window["monitor"]), None)
     if monitor is None:
@@ -57,6 +75,17 @@ def main():
     left, top, right, bottom = monitor["reserved"]
     width = round(width / monitor["scale"]) - left - right
     height = round(height / monitor["scale"]) - top - bottom
+    if resize:
+        current_width, current_height = window["size"]
+        step = max(1, round(height / 10))
+        delta = step if placement == "taller" else -step
+        available = max(1, monitor["y"] + top + height - window["at"][1])
+        new_height = min(available, max(height // 4, current_height + delta))
+        dispatch(f"resizewindowpixel exact {current_width} {new_height},{target}")
+        return
+
+    if snapped and window["floating"]:
+        height = min(height, window["size"][1])
     split = width // 2
     x = monitor["x"] + left
     y = monitor["y"] + top
