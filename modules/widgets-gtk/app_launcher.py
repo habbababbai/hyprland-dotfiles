@@ -141,6 +141,13 @@ class Launcher(LayerPopup):
             return
 
         context = self.get_display().get_app_launch_context()
+        # The menu needs layer-shell interposition, but launched apps use their own Wayland stack.
+        layer_shell, _, other_preloads = os.environ.get("LD_PRELOAD", "").partition(":")
+        if layer_shell == "libgtk4-layer-shell.so.0":
+            if other_preloads:
+                context.setenv("LD_PRELOAD", other_preloads)
+            else:
+                context.unsetenv("LD_PRELOAD")
         try:
             launched = entry.app_info.launch([], context)
         except GLib.Error as error:
