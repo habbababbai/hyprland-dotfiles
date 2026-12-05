@@ -41,12 +41,13 @@
         "on-scroll-down": "playerctl --player=spotify position 10-"
     },
     "hyprland/window": {
-        "separate-outputs": true,
+        "separate-outputs": false,
         "format": "{title}",
         "max-length": 28,
         "tooltip": true,
         "icon": true,
-        "icon-size": 18
+        "icon-size": 18,
+        "on-click-middle": "hyprctl dispatch killactive"
     },
     "network": {
         "interface": "wl*",
