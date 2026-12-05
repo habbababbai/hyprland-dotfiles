@@ -28,6 +28,10 @@ Save your work and log out. Select **Hyprland** in the login-screen session menu
 
 ## Personalize
 
+- For a second machine and optional system-wide styling, see the [theme rollout guide](docs/theme-rollout.md).
+
+- To make workspace icons follow window positions, see the [optional Waybar patch](docs/waybar-window-order.md).
+
 - To bring the same wallpaper to another machine, copy the image separately and run `bash install.sh --wallpaper /path/to/image.jpg`. The dark Ubuntu wallpaper is the default. The installer keeps a private local copy of any image you choose.
 - Hyprlock softly blurs the desktop wallpaper behind the clock, date, and password field. The lock screen, Waybar, Fuzzel, and notifications use Fira Code, with Nerd Font glyphs when available.
 - Put monitor layout, scaling, and local key overrides in `${XDG_CONFIG_HOME:-$HOME/.config}/hypr/local.conf`. Use `hyprctl monitors all` to find your outputs.

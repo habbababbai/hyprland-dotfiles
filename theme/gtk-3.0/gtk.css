@@ -1,0 +1,15 @@
+/* GitHub Dark colors for the current GTK3 dark theme. */
+@define-color theme_bg_color #101216;
+@define-color theme_fg_color #c9d1d9;
+@define-color theme_base_color #010409;
+@define-color theme_text_color #c9d1d9;
+@define-color theme_selected_bg_color #3b5070;
+@define-color theme_selected_fg_color #c9d1d9;
+@define-color borders #30363d;
+@define-color link_color #6ca4f8;
+
+headerbar, .titlebar {
+    background-color: #161b22;
+    background-image: none;
+    color: #c9d1d9;
+}

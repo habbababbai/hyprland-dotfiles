@@ -1,17 +1,19 @@
+@import url("github-dark.css");
+
 * {
     font-family: "FiraCode Nerd Font Mono", "Fira Code", "FontAwesome", monospace;
     font-size: 13px;
 }
 
 window#waybar {
-    background: rgba(17, 24, 39, 0.87);
-    color: #d9d0bf;
-    border: 1px solid rgba(217, 208, 191, 0.16);
-    border-radius: 13px;
+    background: alpha(@gh_base, 0.82);
+    color: @gh_text;
+    border: none;
+    border-bottom: 1px solid alpha(@gh_border, 0.8);
 }
 
 #workspaces button {
-    color: #d9d0bf;
+    color: @gh_text;
     padding: 0 8px;
     margin: 3px 1px;
     border-radius: 8px;
@@ -21,16 +23,16 @@ window#waybar {
 }
 
 #workspaces button.active {
-    color: #d9d0bf;
-    background: #354967;
-    border-color: rgba(137, 173, 215, 0.4);
+    color: @gh_text;
+    background: @gh_selection;
+    border-color: alpha(@gh_blue, 0.4);
 }
 
 #workspaces button:hover,
 #custom-windows:hover, #custom-mail:hover, #pulseaudio:hover,
 #idle_inhibitor:hover, #custom-clipboard:hover,
 #custom-notifications:hover, #custom-power:hover, #mpris:hover {
-    background: rgba(217, 208, 191, 0.12);
+    background-color: alpha(@gh_text, 0.12);
 }
 
 #tray, #mpris, #pulseaudio, #battery, #clock,
@@ -45,28 +47,44 @@ window#waybar {
 #pulseaudio { min-width: 52px; }
 #custom-notifications { min-width: 28px; }
 #battery { min-width: 44px; }
-#custom-power { margin-right: 4px; font-size: 16px; }
+#custom-power {
+    min-width: 24px;
+    margin-left: 4px;
+    background-image: url("icons/ubuntu-white.svg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 19px 19px;
+}
 #mpris {
-    color: #89add7;
-    background: rgba(137, 173, 215, 0.09);
-    border: 1px solid rgba(137, 173, 215, 0.17);
+    color: @gh_blue;
+    background: alpha(@gh_blue, 0.09);
+    border: 1px solid alpha(@gh_blue, 0.17);
     padding: 0 11px;
 }
-#mpris.paused { color: #a3acbd; }
-#custom-windows, #custom-power { color: #89add7; }
-#custom-mail, #custom-capture.idle { color: #dcb0c7; }
-#custom-clipboard { color: #b9afe0; }
-#idle_inhibitor { color: #a8c9ae; }
-#custom-notifications { color: #d5c6a2; }
-#tray { background: rgba(137, 173, 215, 0.07); }
-#idle_inhibitor.activated, #custom-notifications.dnd, #battery.warning { color: #ddb984; }
-#battery.critical, #custom-power:hover { color: #e38c7c; }
-#battery.charging { color: #a6cba1; }
+#window {
+    color: @gh_text;
+    padding: 0 7px;
+}
+
+window#waybar.empty #window {
+    padding: 0;
+}
+
+#mpris.paused { color: @gh_muted; }
+#custom-windows, #custom-power { color: @gh_blue; }
+#custom-mail, #custom-capture.idle { color: @gh_pink; }
+#custom-clipboard { color: @gh_purple; }
+#idle_inhibitor { color: @gh_green; }
+#custom-notifications { color: @gh_yellow; }
+#tray { background: alpha(@gh_blue, 0.07); }
+#idle_inhibitor.activated, #custom-notifications.dnd, #battery.warning { color: @gh_yellow; }
+#battery.critical, #custom-power:hover { color: @gh_red; }
+#battery.charging { color: @gh_green; }
 
 tooltip {
-    background: #111827;
-    color: #d9d0bf;
-    border: 1px solid #354967;
+    background: @gh_base;
+    color: @gh_text;
+    border: 1px solid @gh_selection;
     border-radius: 8px;
 }
 
@@ -75,5 +93,5 @@ tooltip {
     margin: 2px 0;
     border-radius: 8px;
 }
-#custom-capture:hover { background: rgba(217, 208, 191, 0.12); }
-#custom-capture.recording { color: #e38c7c; }
+#custom-capture:hover { background-color: alpha(@gh_text, 0.12); }
+#custom-capture.recording { color: @gh_red; }

@@ -1,0 +1,140 @@
+diff --git a/include/modules/hyprland/workspace.hpp b/include/modules/hyprland/workspace.hpp
+index 1d80d33..7e4afb0 100644
+--- a/include/modules/hyprland/workspace.hpp
++++ b/include/modules/hyprland/workspace.hpp
+@@ -13,6 +13,7 @@
+ #include <string>
+ #include <variant>
+ #include <vector>
++#include <utility>
+ 
+ #include "AModule.hpp"
+ #include "bar.hpp"
+@@ -60,6 +61,7 @@ class Workspace {
+   void insertWindow(WindowCreationPayload create_window_payload);
+   void initializeWindowMap(const Json::Value& clients_data);
+   void setActiveWindow(WindowAddress const& addr);
++  bool sortWindowsByPosition(const std::map<WindowAddress, std::pair<int, int>>& positions);
+ 
+   bool onWindowOpened(WindowCreationPayload const& create_window_payload);
+   std::optional<WindowRepr> closeWindow(WindowAddress const& addr);
+diff --git a/include/modules/hyprland/workspaces.hpp b/include/modules/hyprland/workspaces.hpp
+index a5d94bb..dc9d9ee 100644
+--- a/include/modules/hyprland/workspaces.hpp
++++ b/include/modules/hyprland/workspaces.hpp
+@@ -68,6 +68,7 @@ class Workspaces : public AModule, public EventHandler {
+  private:
+   void onEvent(const std::string& e) override;
+   void updateWindowCount();
++  bool refreshWindowOrder();
+   void sortSpecialCentered();
+   void sortWorkspaces();
+   void createWorkspace(Json::Value const& workspace_data,
+@@ -188,6 +189,8 @@ class Workspaces : public AModule, public EventHandler {
+   int m_taskbarIconSize = 16;
+   Gtk::Orientation m_taskbarOrientation = Gtk::ORIENTATION_HORIZONTAL;
+   bool m_taskbarReverseDirection = false;
++  bool m_taskbarSortByPosition = false;
++  sigc::connection m_windowOrderTimer;
+   util::EnumParser<ActiveWindowPosition> m_activeWindowEnumParser;
+   ActiveWindowPosition m_activeWindowPosition = ActiveWindowPosition::NONE;
+   std::map<std::string, ActiveWindowPosition> m_activeWindowPositionMap = {
+diff --git a/src/modules/hyprland/workspace.cpp b/src/modules/hyprland/workspace.cpp
+index 4cdd891..5838d95 100644
+--- a/src/modules/hyprland/workspace.cpp
++++ b/src/modules/hyprland/workspace.cpp
+@@ -279,6 +279,23 @@ bool Workspace::isEmpty() const {
+       [this, &ignore_list](const auto& window_repr) { return shouldSkipWindow(window_repr); });
+ }
+ 
++bool Workspace::sortWindowsByPosition(
++    const std::map<WindowAddress, std::pair<int, int>>& positions) {
++  const auto compare = [&positions](const WindowRepr& left, const WindowRepr& right) {
++    const auto a = positions.find(left.address);
++    const auto b = positions.find(right.address);
++    if (b == positions.end()) {
++      return a != positions.end();
++    }
++    return a != positions.end() && a->second < b->second;
++  };
++  if (std::ranges::is_sorted(m_windowMap, compare)) {
++    return false;
++  }
++  std::ranges::stable_sort(m_windowMap, compare);
++  return true;
++}
++
+ void Workspace::updateTaskbar(const std::string& workspace_icon) {
+   for (auto child : m_content.get_children()) {
+     if (child != &m_labelBefore) {
+diff --git a/src/modules/hyprland/workspaces.cpp b/src/modules/hyprland/workspaces.cpp
+index 6fa3826..8e8dd2f 100644
+--- a/src/modules/hyprland/workspaces.cpp
++++ b/src/modules/hyprland/workspaces.cpp
+@@ -1,5 +1,6 @@
+ #include "modules/hyprland/workspaces.hpp"
+ 
++#include <glibmm/main.h>
+ #include <json/value.h>
+ #include <spdlog/spdlog.h>
+ 
+@@ -31,9 +32,14 @@ Workspaces::Workspaces(const std::string& id, const Bar& bar, const Json::Value&
+   setCurrentMonitorId();
+   init();
+   registerIpc();
++  if (m_enableTaskbar && m_taskbarSortByPosition) {
++    m_windowOrderTimer = Glib::signal_timeout().connect(
++        sigc::mem_fun(*this, &Workspaces::refreshWindowOrder), 400);
++  }
+ }
+ 
+ Workspaces::~Workspaces() {
++  m_windowOrderTimer.disconnect();
+   m_ipc.unregisterForIPC(this);
+   // wait for possible event handler to finish
+   std::lock_guard<std::mutex> lg(m_mutex);
+@@ -733,6 +739,7 @@ auto Workspaces::populateWorkspaceTaskbarConfig(const Json::Value& config) -> vo
+   populateBoolConfig(workspaceTaskbar, "enable", m_enableTaskbar);
+   populateBoolConfig(workspaceTaskbar, "update-active-window", m_updateActiveWindow);
+   populateBoolConfig(workspaceTaskbar, "reverse-direction", m_taskbarReverseDirection);
++  populateBoolConfig(workspaceTaskbar, "sort-by-position", m_taskbarSortByPosition);
+ 
+   if (workspaceTaskbar["format"].isString()) {
+     /* The user defined a format string, use it */
+@@ -1015,6 +1022,36 @@ auto Workspaces::update() -> void {
+   AModule::update();
+ }
+ 
++bool Workspaces::refreshWindowOrder() {
++  std::lock_guard lock(m_mutex);
++  Json::Value clients;
++  try {
++    clients = m_ipc.getSocket1JsonReply("clients");
++  } catch (const std::exception& error) {
++    spdlog::debug("Unable to refresh Hyprland window order: {}", error.what());
++    return true;
++  }
++  if (!clients.isArray()) {
++    return true;
++  }
++  std::map<WindowAddress, std::pair<int, int>> positions;
++  for (const auto& client : clients) {
++    const auto& position = client["at"];
++    auto address = client["address"].asString();
++    if (address.starts_with("0x") && position.isArray() && position.size() >= 2 &&
++        position[0].isInt() && position[1].isInt()) {
++      positions.emplace(address.substr(2), std::pair{position[0].asInt(), position[1].asInt()});
++    }
++  }
++
++  for (auto& workspace : m_workspaces) {
++    if (workspace->sortWindowsByPosition(positions)) {
++      workspace->update(m_withIcon ? workspace->selectIcon(m_iconsMap) : m_iconsMap[""]);
++    }
++  }
++  return true;
++}
++
+ void Workspaces::updateWindowCount() {
+   const Json::Value workspacesJson = m_ipc.getSocket1JsonReply("workspaces");
+   for (auto const& workspace : m_workspaces) {

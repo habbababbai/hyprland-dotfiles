@@ -77,10 +77,21 @@ python3 - "$stage/waybar/config.jsonc" "$config_dir/waybar/icons" <<'RENDER_WAYB
 import json
 from pathlib import Path
 import sys
+from xml.etree import ElementTree
 
 config = Path(sys.argv[1])
 path = json.dumps(str(Path(sys.argv[2]).absolute()))[1:-1]
 config.write_text(config.read_text().replace("@WAYBAR_ICONS@", path))
+
+# Derive the monochrome mark from Ubuntu's installed artwork.
+svg_namespace = "http://www.w3.org/2000/svg"
+ElementTree.register_namespace("", svg_namespace)
+logo = ElementTree.parse("/usr/share/pixmaps/ubuntu-logo.svg")
+root = logo.getroot()
+background = root.find(f"{{{svg_namespace}}}rect")
+if background is not None:
+    root.remove(background)
+logo.write(config.parent / "icons/ubuntu-white.svg", encoding="utf-8")
 RENDER_WAYBAR
 
 Hyprland --verify-config -c "$stage/hypr/hyprland.conf"

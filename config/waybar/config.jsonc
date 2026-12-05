@@ -2,11 +2,10 @@
     "layer": "top",
     "position": "top",
     "height": 36,
-    "margin": "8 12 0 12",
+    "margin": "0 0 0 0",
     "spacing": 3,
-    "modules-left": ["hyprland/workspaces", "custom/windows"],
-    "modules-center": ["mpris"],
-    "modules-right": ["tray", "custom/mail", "pulseaudio", "idle_inhibitor", "custom/clipboard", "custom/capture", "custom/notifications", "battery", "clock", "custom/power"],
+    "modules-left": ["custom/power", "custom/windows", "hyprland/workspaces"],
+    "modules-right": ["mpris", "hyprland/window", "tray", "custom/mail", "pulseaudio", "idle_inhibitor", "custom/clipboard", "custom/capture", "custom/notifications", "battery", "clock"],
     "hyprland/workspaces": {"on-click": "activate"},
     "custom/windows": {
         "format": "",
@@ -29,6 +28,13 @@
         "on-scroll-up": "playerctl --player=spotify position 10+",
         "on-scroll-down": "playerctl --player=spotify position 10-"
     },
+    "hyprland/window": {
+        "separate-outputs": true,
+        "format": "{title}",
+        "max-length": 36,
+        "tooltip": true,
+        "icon": false
+    },
     "tray": {
         "icon-size": 16,
         "spacing": 8,
@@ -46,7 +52,7 @@
         "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" mail"
     },
     "pulseaudio": {
-        "format": "<span foreground=\"#89add7\">{icon}</span>  {volume}%",
+        "format": "<span foreground=\"#6ca4f8\">{icon}</span>  {volume}%",
         "format-muted": "  Muted",
         "tooltip-format": "Left click to switch output · Right click to mute",
         "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" audio-outputs",
@@ -99,7 +105,7 @@
         "format": "{icon}"
     },
     "battery": {
-        "format": "<span foreground=\"#a8c9ae\">{icon}</span>  {capacity}%",
+        "format": "<span foreground=\"#56d364\">{icon}</span>  {capacity}%",
         "format-charging": "  {capacity}%",
         "states": {
             "warning": 20,
@@ -114,11 +120,11 @@
         ]
     },
     "clock": {
-        "format": "<span foreground=\"#ddb984\"></span>  {:%a %d %b  %H:%M}",
+        "format": "<span foreground=\"#e3b341\"></span>  {:%a %d %b  %H:%M}",
         "tooltip-format": "<tt>{calendar}</tt>"
     },
     "custom/power": {
-        "format": "",
+        "format": " ",
         "tooltip-format": "Power options",
         "on-click": "bash \"$HOME/.local/share/hyprland-desktop/scripts/power-menu.sh\""
     }

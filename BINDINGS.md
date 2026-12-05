@@ -45,6 +45,8 @@
 
 ## Waybar and dock
 
+The left cluster starts with the Ubuntu power menu, then the window picker and workspaces.
+
 | Control | Action |
 | --- | --- |
 | Workspace number | Switch to that workspace |

@@ -1,8 +1,8 @@
 max-history=40
 font=FiraCode Nerd Font Mono, Fira Code, monospace 11
-background-color=#172744e3
-text-color=#d9d0bf
-border-color=#89add7
+background-color=#161b22e3
+text-color=#c9d1d9
+border-color=#6ca4f8
 border-size=1
 border-radius=12
 default-timeout=5000
@@ -11,4 +11,4 @@ default-timeout=5000
 invisible=1
 
 [urgency=critical]
-border-color=#e38c7c
+border-color=#f85149
