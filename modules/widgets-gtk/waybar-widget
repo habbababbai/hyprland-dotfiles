@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in
+    tray) name=TrayPanel ;;
+    network) name=NetworkPanel ;;
+    capture) name=CapturePanel ;;
+    audio) name=AudioPanel ;;
+    calendar) name=CalendarPanel ;;
+    spotify) name=SpotifyPanel ;;
+    *) exit 2 ;;
+esac
+if [ "$#" -eq 1 ] && \
+    gdbus call --session --timeout 1 --dest "local.desktop.$name" \
+        --object-path "/local/desktop/$name" \
+        --method org.freedesktop.Application.Activate '{}' >/dev/null 2>&1; then
+    exit 0
+fi
+dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+typelibs="${XDG_DATA_HOME:-$HOME/.local/share}/desktop-widgets/girepository-1.0"
+if [ -d "$typelibs" ]; then
+    export GI_TYPELIB_PATH="$typelibs${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"
+fi
+export GSK_RENDERER="${GSK_RENDERER:-cairo}"
+export LD_PRELOAD="libgtk4-layer-shell.so.0${LD_PRELOAD:+:$LD_PRELOAD}"
+if [ "$#" -eq 1 ]; then
+    set -- "$1" --toggle
+fi
+exec /usr/bin/python3 -B "$dir/status_widgets.py" "$@"

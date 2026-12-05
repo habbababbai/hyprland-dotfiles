@@ -1,0 +1,77 @@
+.widget-panel .history-toolbar {
+    border-bottom: 1px solid alpha(@gh_border, 0.74);
+    padding-bottom: 11px;
+}
+
+.widget-panel .segmented {
+    background: alpha(@gh_inset, 0.6);
+    border: 1px solid @gh_border;
+    border-radius: 8px;
+    padding: 2px;
+}
+
+.widget-panel switch {
+    background-color: @gh_raised;
+    border: 1px solid @gh_border;
+    box-shadow: none;
+    min-width: 33px;
+    min-height: 16px;
+}
+.widget-panel switch image { color: transparent; }
+.widget-panel switch:checked {
+    background-color: @gh_emphasis;
+    border-color: @gh_emphasis;
+    color: @gh_text;
+}
+.widget-panel switch slider {
+    background-color: @gh_text;
+    min-height: 14px;
+    min-width: 14px;
+    margin: 1px;
+    border: 0;
+    box-shadow: none;
+}
+
+.widget-panel .muted, .widget-panel .sender {
+    color: @gh_muted;
+    font-size: 12px;
+}
+.widget-panel .group-name, .widget-panel .summary { font-weight: 650; }
+.widget-panel .count {
+    color: @gh_muted;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+.widget-panel .group { padding-left: 2px; }
+.widget-panel .notice {
+    background: alpha(@gh_surface, 0.78);
+    border: 1px solid alpha(@gh_border, 0.85);
+    border-radius: 10px;
+    padding: 10px;
+}
+.widget-panel .notice.critical { border-color: alpha(@gh_red, 0.85); }
+.widget-panel .notice.capture { border-color: alpha(@gh_orange, 0.60); }
+.widget-panel .app-icon {
+    background: @gh_raised;
+    border-radius: 8px;
+    padding: 7px;
+}
+.widget-panel .body { color: @gh_muted; }
+.widget-panel .action {
+    border-color: @gh_border;
+    color: @gh_blue;
+}
+.widget-panel .empty { color: @gh_muted; padding: 28px 8px; }
+.widget-panel .error { color: @gh_orange; }
+.widget-panel scrollbar slider {
+    background: alpha(@gh_muted, 0.55);
+    border-radius: 6px;
+    min-width: 4px;
+    min-height: 22px;
+}
+
+.widget-panel .notice-open {
+    min-height: 0;
+    padding: 0;
+    border-radius: 6px;
+}

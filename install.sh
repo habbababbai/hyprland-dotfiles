@@ -3,7 +3,9 @@ set -euo pipefail
 
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 config_dir=${XDG_CONFIG_HOME:-"$HOME/.config"}
-scripts_dir="$HOME/.local/share/hyprland-desktop/scripts"
+desktop_data="$HOME/.local/share/hyprland-desktop"
+scripts_dir="$desktop_data/scripts"
+widgets_dir="$desktop_data/widgets-gtk"
 install_packages=true
 default_wallpaper=/usr/share/backgrounds/Resolute_Raccoon_Wallpaper_Dimmed_3840x2160.png
 wallpaper=
@@ -45,7 +47,9 @@ if "$install_packages"; then
         hyprpaper hypridle hyprlock waybar fuzzel mako-notifier policykit-1-gnome \
         network-manager-applet blueman cliphist nwg-clipman pavucontrol pulseaudio-utils \
         pipewire-bin wireplumber wl-clipboard grim slurp wf-recorder xdg-user-dirs libnotify-bin playerctl ghostty nautilus \
-        ubuntu-wallpapers fonts-font-awesome fonts-firacode git python3
+        ubuntu-wallpapers fonts-font-awesome fonts-firacode git python3 \
+        python3-gi gir1.2-gtk-4.0 gir1.2-gtk4layershell-1.0 libgtk4-layer-shell0 \
+        gnome-control-center libglib2.0-bin
     bash "$repo_dir/install-dock.sh"
 fi
 
@@ -114,4 +118,15 @@ done < <(find "$stage" -type f -print0)
 
 install -d -- "$scripts_dir"
 install -m 755 -- "$repo_dir"/scripts/* "$scripts_dir/"
+install -d -- "$widgets_dir"
+for widget_file in "$repo_dir"/modules/widgets-gtk/*; do
+    case "$widget_file" in
+        *.py|*.css) install -m 644 -- "$widget_file" "$widgets_dir/" ;;
+        */preview|*/preview-*|*/waybar-*|*/switcher-shortcut)
+            if [[ -x "$widget_file" ]]; then
+                install -m 755 -- "$widget_file" "$widgets_dir/"
+            fi
+            ;;
+    esac
+done
 printf 'Save your work, log out, and select Hyprland at the login screen.\n'

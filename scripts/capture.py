@@ -19,14 +19,35 @@ choose, read, run = (helpers[name] for name in ("choose", "read", "run"))
 UNIT = "hyprland-capture.service"
 
 
-def recording():
-    state = subprocess.run(
-        ["systemctl", "--user", "show", UNIT, "--property=ActiveState", "--value"],
+def recording_state():
+    result = subprocess.run(
+        ["systemctl", "--user", "show", UNIT,
+         "--property=ActiveState", "--property=ActiveEnterTimestampMonotonic"],
         capture_output=True,
         text=True,
         check=False,
     )
-    return state.stdout.strip() in {"active", "activating", "deactivating"}
+    fields = dict(line.split("=", 1) for line in result.stdout.splitlines() if "=" in line)
+    return fields.get("ActiveState") in {"active", "activating", "deactivating"}, fields.get(
+        "ActiveEnterTimestampMonotonic", "0")
+
+
+def recording():
+    active, _ = recording_state()
+    return active
+
+
+def status():
+    active, started = recording_state()
+    if not active:
+        return {"text": "", "class": "idle", "alt": "idle",
+                "tooltip": "Screenshot or record"}
+    elapsed = max(0, (time.monotonic_ns() // 1_000 - int(started)) // 1_000_000) if (
+        started.isdecimal() and int(started) > 0) else 0
+    minutes, seconds = divmod(elapsed, 60)
+    duration = f"{minutes}:{seconds:02d}"
+    return {"text": f" {duration}", "class": "recording",
+            "alt": "recording", "tooltip": f"Recording · {duration} · Click to stop"}
 
 
 def notify(message):
@@ -104,9 +125,7 @@ def capture_menu():
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "status":
-        active = recording()
-        state = "recording" if active else "idle"
-        print(json.dumps({"text": "Rec" if active else "Capture", "class": state, "alt": state}))
+        print(json.dumps(status()))
     else:
         try:
             capture_menu()

@@ -47,3 +47,15 @@ On Hyprland 0.53.3, run `bash enable-scrolling.sh` from an active Hyprland sessi
 ## License
 
 The original dotfiles, scripts, and artwork are available under the [MIT License](LICENSE). See [Third-party notices](THIRD_PARTY_NOTICES.md) for upstream credits and license terms.
+
+## Standalone Waybar widgets
+
+The desktop ships GTK4 widgets for the existing Waybar controls, with Mako
+continuing to show notifications. See [GTK widgets](modules/widgets-gtk/README.md)
+and [bindings](BINDINGS.md#waybar-widgets). The package-install path installs
+GTK4 layer-shell and its Python introspection bindings. With `--config-only`,
+install those dependencies separately if they are missing.
+
+The theme uses Hyprland window blur for GNOME Files, Image Viewer, and Settings
+by applying 94% active and 90% inactive opacity. Fullscreen keeps 100% opacity.
+The rule is in `config/hypr/desktop-ui.conf`.

@@ -14,72 +14,141 @@ window#waybar {
 
 #workspaces button {
     color: @gh_text;
-    padding: 0 8px;
+    min-width: 20px;
+    padding: 0 6px;
     margin: 3px 1px;
     border-radius: 8px;
     border: 1px solid transparent;
+    background-image: none;
     box-shadow: none;
-    transition: none;
+    text-shadow: none;
+}
+
+#workspaces button.empty {
+    color: @gh_subtle;
+}
+
+#workspaces button:hover {
+    background-color: alpha(@gh_text, 0.10);
+    color: @gh_text;
 }
 
 #workspaces button.active {
-    color: @gh_text;
-    background: @gh_selection;
-    border-color: alpha(@gh_blue, 0.4);
+    color: @gh_blue;
+    background-color: alpha(@gh_blue, 0.20);
+    border-color: alpha(@gh_blue, 0.52);
 }
 
-#workspaces button:hover,
-#custom-windows:hover, #custom-mail:hover, #pulseaudio:hover,
-#idle_inhibitor:hover, #custom-clipboard:hover,
-#custom-notifications:hover, #custom-power:hover, #mpris:hover {
-    background-color: alpha(@gh_text, 0.12);
+#workspaces button.active:hover {
+    background-color: alpha(@gh_blue, 0.28);
 }
 
-#tray, #mpris, #pulseaudio, #battery, #clock,
-#custom-windows, #custom-mail, #idle_inhibitor,
-#custom-clipboard, #custom-notifications, #custom-power {
-    padding: 0 7px;
-    margin: 2px 0;
-    border-radius: 8px;
+#workspaces button.urgent {
+    color: @gh_orange;
+    border-color: alpha(@gh_orange, 0.55);
 }
 
-#clock { min-width: 118px; margin-right: 2px; }
-#pulseaudio { min-width: 52px; }
-#custom-notifications { min-width: 28px; }
-#battery { min-width: 44px; }
+#workspaces .taskbar-window {
+    margin-left: 3px;
+    padding: 2px 3px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+}
+
+#workspaces .taskbar-window.active {
+    background-color: alpha(@gh_blue, 0.25);
+    border-color: @gh_blue;
+}
+
+#network:hover, #custom-windows:hover, #custom-mail:hover, #pulseaudio:hover,
+#custom-caffeinate:hover, #custom-clipboard:hover, #custom-capture:hover,
+#custom-notifications:hover, #custom-power:hover, #mpris:hover, #clock:hover {
+    background-color: alpha(@gh_text, 0.10);
+}
+
+#network, #custom-tray, #tray, #mpris, #window, #pulseaudio, #battery, #clock,
+#custom-windows, #custom-mail, #custom-caffeinate,
+#custom-clipboard, #custom-capture, #custom-notifications, #custom-power {
+    padding: 0 6px;
+    margin: 3px 0;
+    border-radius: 7px;
+}
+
+#network, #custom-tray, #tray, #pulseaudio, #battery, #clock, #custom-mail, #custom-caffeinate,
+#custom-clipboard, #custom-capture, #custom-notifications {
+    min-height: 26px;
+    font-size: 13px;
+}
+
+#custom-windows, #custom-mail, #custom-caffeinate, #custom-clipboard {
+    min-width: 16px;
+    font-size: 15px;
+}
+
+#custom-capture, #custom-notifications {
+    min-width: 16px;
+}
+
+#clock { margin-right: 3px; }
 #custom-power {
-    min-width: 24px;
-    margin-left: 4px;
+    min-width: 22px;
+    margin-left: 3px;
     background-image: url("icons/ubuntu-white.svg");
     background-position: center;
     background-repeat: no-repeat;
-    background-size: 19px 19px;
+    background-size: 18px 18px;
 }
 #mpris {
-    color: @gh_blue;
-    background: alpha(@gh_blue, 0.09);
-    border: 1px solid alpha(@gh_blue, 0.17);
-    padding: 0 11px;
-}
-#window {
     color: @gh_text;
-    padding: 0 7px;
+    background: alpha(@gh_text, 0.06);
+    border: 1px solid alpha(@gh_text, 0.16);
+    padding: 0 9px;
 }
-
-window#waybar.empty #window {
+#mpris.paused {
+    background: alpha(@gh_text, 0.05);
+    border-color: alpha(@gh_text, 0.14);
+}
+#tray {
+    background: alpha(@gh_text, 0.06);
+    padding: 0 5px;
+}
+#network {
+    min-width: 16px;
+    font-size: 15px;
+    color: mix(@gh_blue, @gh_teal, 0.30);
+}
+#network.disconnected { color: @gh_muted; }
+#custom-tray {
+    color: mix(@gh_blue, @gh_purple, 0.45);
+}
+#custom-tray:hover { color: @gh_text; }
+#tray, #custom-tray-host-spacer {
+    opacity: 0;
+    margin: 0;
     padding: 0;
+    min-width: 0;
+    min-height: 0;
 }
+window#waybar.empty #window { padding: 0; }
 
-#mpris.paused { color: @gh_muted; }
-#custom-windows, #custom-power { color: @gh_blue; }
-#custom-mail, #custom-capture.idle { color: @gh_pink; }
+#custom-windows { color: @gh_blue; }
+#custom-mail { color: @gh_pink; }
+#pulseaudio { color: @gh_blue; }
+#pulseaudio.muted { color: @gh_muted; }
+#clock { color: @gh_text; }
 #custom-clipboard { color: @gh_purple; }
-#idle_inhibitor { color: @gh_green; }
-#custom-notifications { color: @gh_yellow; }
-#tray { background: alpha(@gh_blue, 0.07); }
-#idle_inhibitor.activated, #custom-notifications.dnd, #battery.warning { color: @gh_yellow; }
-#battery.critical, #custom-power:hover { color: @gh_red; }
-#battery.charging { color: @gh_green; }
+#custom-capture { color: @gh_orange; }
+#custom-capture.recording { color: @gh_red; }
+#custom-caffeinate, #custom-notifications { color: @gh_muted; }
+#custom-caffeinate.activated {
+    color: @gh_green;
+    background-color: alpha(@gh_green, 0.18);
+}
+#custom-notifications.unread { color: @gh_yellow; }
+#custom-notifications.dnd.empty { color: @gh_muted; }
+#battery { color: mix(@gh_teal, @gh_text, 0.30); }
+#battery.warning { color: @gh_yellow; }
+#battery.critical { color: @gh_red; }
 
 tooltip {
     background: @gh_base;
@@ -87,11 +156,3 @@ tooltip {
     border: 1px solid @gh_selection;
     border-radius: 8px;
 }
-
-#custom-capture {
-    padding: 0 7px;
-    margin: 2px 0;
-    border-radius: 8px;
-}
-#custom-capture:hover { background-color: alpha(@gh_text, 0.12); }
-#custom-capture.recording { color: @gh_red; }

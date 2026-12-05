@@ -76,3 +76,15 @@ Run `bash enable-scrolling.sh` from a Hyprland 0.53.3 session to add the officia
 To set an exact width of 70% from a terminal, run `hyprctl dispatch layoutmsg 'colresize 0.70'`. Width changes apply to the whole column if windows are stacked together. To resize a floating window, use Super+right mouse drag.
 
 With the OmniWM Toshy keymap, Option+Shift+Left/Right moves the focused window horizontally and can split it out of a vertical stack.
+
+## Waybar widgets
+
+| Shortcut | Action |
+| --- | --- |
+| Super+D | Open the GTK app launcher |
+| Alt+Tab / Alt+Shift+Tab | Cycle apps in the centred switcher, then release Alt to select |
+| Super+F9 | Open Screenshot and Record controls |
+| Super+F10 | Open display mode controls for one built-in and one external display |
+
+Toshy mappings can forward Cmd+Space to Super+D, Cmd+Tab to Alt+Tab,
+and Cmd+Shift+5 to Super+F9. Configure those mappings per machine.
