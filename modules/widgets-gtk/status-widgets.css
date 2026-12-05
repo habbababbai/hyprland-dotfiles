@@ -60,6 +60,7 @@
 .tray-panel .switcher-list button:hover { background: alpha(@gh_text, 0.07); }
 
 .wifi-panel .wifi-current {
+    min-height: 72px;
     padding: 11px;
     background: alpha(@gh_text, 0.055);
     border-radius: 8px;
@@ -95,6 +96,7 @@
 .capture-panel .capture-card-title { font-weight: 650; }
 .capture-panel .capture-display { padding: 10px; }
 .capture-panel .capture-recording image { color: @gh_red; }
+.wifi-panel button.wifi-settings { min-height: 34px; }
 .wifi-panel button.wifi-settings:hover {
     background: alpha(@gh_text, 0.06);
     border-color: transparent;

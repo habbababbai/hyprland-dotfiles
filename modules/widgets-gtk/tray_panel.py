@@ -23,8 +23,11 @@ class TrayPanel(PollingPanel):
         self.heading_text = self.heading.get_last_child()
         self.rows = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         self.rows.add_css_class("switcher-list")
+        max_height = min(600, max(100, self.output_height - 130))
         scroll = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER,
-                                    propagate_natural_height=True, max_content_height=430)
+                                    propagate_natural_height=True,
+                                    min_content_height=min(255, max_height),
+                                    max_content_height=max_height)
         scroll.set_child(self.rows)
         self.body.append(scroll)
         try:
@@ -100,6 +103,8 @@ class TrayPanel(PollingPanel):
                 actions.set_tooltip_text(f"{entry.title} menu")
                 row.append(actions)
             self.rows.append(row)
+        if self.get_visible():
+            self.fit_content_height()
 
     def other_click(self, gesture, _presses, _x, _y, entry):
         mouse = gesture.get_current_button()
@@ -154,6 +159,7 @@ class TrayPanel(PollingPanel):
             item = button(title, lambda i=identifier, nested=submenu: self.menu_choice(i, nested))
             item.set_sensitive(properties.get("enabled", True))
             self.rows.append(item)
+        self.fit_content_height()
         return True
 
     def menu_choice(self, entry, submenu):

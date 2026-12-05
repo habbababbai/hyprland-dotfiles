@@ -152,10 +152,12 @@ class HistoryPanel(LayerPopup):
         self.message.set_visible(False)
         content.append(self.message)
         self.list = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=7)
+        max_height = min(650, max(100, self.output_height - 165))
         scroll = Gtk.ScrolledWindow(
             hscrollbar_policy=Gtk.PolicyType.NEVER,
             propagate_natural_height=True,
-            max_content_height=min(390, max(140, self.output_height - 200)),
+            min_content_height=min(360, max_height),
+            max_content_height=max_height,
         )
         scroll.set_child(self.list)
         content.append(scroll)
@@ -274,6 +276,7 @@ class HistoryPanel(LayerPopup):
                 return GLib.SOURCE_REMOVE
             self.update(snapshot)
             self.show_message("")
+            self.fit_content_height()
         except (GLib.Error, subprocess.SubprocessError, ValueError, KeyError, OSError):
             self.show_message("Could not read or update Mako notifications.")
         return GLib.SOURCE_REMOVE
