@@ -45,6 +45,8 @@
 
 ## Waybar and dock
 
+Click the moon near the clock to pause or resume Night Light. At Hyprland login, wlsunset starts in scheduled mode and uses the reference city for the system timezone to calculate sunrise and sunset.
+
 The left cluster starts with the Ubuntu power menu, then the window picker and workspaces.
 
 | Control | Action |

@@ -62,13 +62,13 @@ window#waybar {
 
 #network:hover, #custom-windows:hover, #custom-mail:hover, #pulseaudio:hover,
 #custom-caffeinate:hover, #custom-clipboard:hover, #custom-capture:hover,
-#custom-notifications:hover, #custom-power:hover, #mpris:hover, #clock:hover {
+#custom-night-light:hover, #custom-notifications:hover, #custom-power:hover, #mpris:hover, #clock:hover {
     background-color: alpha(@gh_text, 0.10);
 }
 
 #network, #custom-tray, #tray, #mpris, #window, #pulseaudio, #battery, #clock,
 #custom-windows, #custom-mail, #custom-caffeinate,
-#custom-clipboard, #custom-capture, #custom-notifications, #custom-power {
+#custom-clipboard, #custom-capture, #custom-notifications, #custom-night-light, #custom-power {
     padding: 0 6px;
     margin: 3px 0;
     border-radius: 7px;
@@ -144,6 +144,8 @@ window#waybar.empty #window { padding: 0; }
     color: @gh_green;
     background-color: alpha(@gh_green, 0.18);
 }
+#custom-night-light { color: @gh_muted; font-size: 15px; }
+#custom-night-light.scheduled { color: @gh_yellow; }
 #custom-notifications.unread { color: @gh_yellow; }
 #custom-notifications.dnd.empty { color: @gh_muted; }
 #battery { color: mix(@gh_teal, @gh_text, 0.30); }

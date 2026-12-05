@@ -7,7 +7,7 @@
     "fixed-center": true,
     "modules-left": ["custom/power", "hyprland/window", "custom/windows", "hyprland/workspaces"],
     "modules-center": ["mpris"],
-    "modules-right": ["group/tray-host", "custom/tray", "pulseaudio", "custom/clipboard", "custom/capture", "custom/notifications", "custom/caffeinate", "custom/mail", "network", "battery", "clock"],
+    "modules-right": ["group/tray-host", "custom/tray", "pulseaudio", "custom/clipboard", "custom/capture", "custom/notifications", "custom/caffeinate", "custom/mail", "network", "battery", "custom/night-light", "clock"],
     "hyprland/workspaces": {
         "format": "{name}{windows}",
         "on-click": "activate",
@@ -100,6 +100,13 @@
             ]
         }
     },
+    "custom/night-light": {
+        "exec": "\"$HOME/.local/share/hyprland-desktop/scripts/night-light.py\" status",
+        "return-type": "json",
+        "interval": 10,
+        "on-click": "\"$HOME/.local/share/hyprland-desktop/scripts/night-light.py\" toggle"
+    },
+
     "custom/caffeinate": {
         "exec": "/usr/bin/python3 -B \"$HOME/.local/share/hyprland-desktop/widgets-gtk/caffeinate_status.py\"",
         "return-type": "json",
