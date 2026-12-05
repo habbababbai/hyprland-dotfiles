@@ -16,9 +16,11 @@ from spotify_panel import SpotifyPanel, PRESETS
 from network_panel import NetworkPanel
 from tray_panel import TrayPanel
 from status_common import PollingPanel
+from window_menu import WindowMenu
 
 
 WIDGETS = {
+    "window": ("WindowMenu", WindowMenu),
     "capture": ("CapturePanel", CapturePanel),
     "tray": ("TrayPanel", TrayPanel),
     "network": ("NetworkPanel", NetworkPanel),

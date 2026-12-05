@@ -45,7 +45,7 @@
 
 ## Waybar and dock
 
-Middle-click the focused window title to close that window. Both bars show the same focused window title.
+Left-click the focused window title to open its window menu. Middle-click to close that window. Right-click to open the window switcher. Both bars show the same focused window title.
 
 Click the moon near the clock to pause or resume Night Light. At Hyprland login, wlsunset starts in scheduled mode and uses the reference city for the system timezone to calculate sunrise and sunset.
 

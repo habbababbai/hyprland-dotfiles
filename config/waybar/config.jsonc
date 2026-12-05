@@ -47,7 +47,9 @@
         "tooltip": true,
         "icon": true,
         "icon-size": 18,
-        "on-click-middle": "hyprctl dispatch killactive"
+        "on-click": "\"$HOME/.local/share/hyprland-desktop/widgets-gtk/waybar-widget\" window",
+        "on-click-middle": "hyprctl dispatch killactive",
+        "on-click-right": "\"$HOME/.local/share/hyprland-desktop/widgets-gtk/preview-window-switcher\" --toggle || python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" windows"
     },
     "network": {
         "interface": "wl*",
