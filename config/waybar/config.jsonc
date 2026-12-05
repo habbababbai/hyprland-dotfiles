@@ -4,7 +4,7 @@
     "height": 36,
     "margin": "0 0 0 0",
     "spacing": 3,
-    "modules-left": ["custom/power", "hyprland/workspaces", "custom/windows"],
+    "modules-left": ["custom/power", "custom/windows", "hyprland/workspaces"],
     "modules-right": ["mpris", "hyprland/window", "tray", "custom/mail", "pulseaudio", "idle_inhibitor", "custom/clipboard", "custom/capture", "custom/notifications", "battery", "clock"],
     "hyprland/workspaces": {"on-click": "activate"},
     "custom/windows": {
