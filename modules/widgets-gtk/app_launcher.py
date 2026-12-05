@@ -34,7 +34,7 @@ def make_label(text, style):
 
 class Launcher(LayerPopup):
     def __init__(self, app, options):
-        super().__init__(app, options, title="Applications", namespace="notifications", preferred_width=WIDTH)
+        super().__init__(app, options, title="Applications", namespace="desktop-widgets", preferred_width=WIDTH)
         Layer.set_anchor(self, Layer.Edge.TOP, False)
         Layer.set_anchor(self, Layer.Edge.LEFT, False)
         Layer.set_margin(self, Layer.Edge.TOP, 0)
@@ -180,7 +180,9 @@ class Launcher(LayerPopup):
 
 class Preview(Gtk.Application):
     def __init__(self, options):
-        if options.toggle:
+        if options.prewarm:
+            super().__init__(application_id="local.desktop.AppLauncher", flags=Gio.ApplicationFlags.IS_SERVICE)
+        elif options.toggle:
             super().__init__(application_id="local.desktop.AppLauncher")
             self.set_inactivity_timeout(300_000)
         else:
@@ -189,6 +191,11 @@ class Preview(Gtk.Application):
         self.options = options
         self.startup_error = False
         self.style_loaded = False
+
+    def do_startup(self):
+        Gtk.Application.do_startup(self)
+        if self.options.prewarm:
+            self.hold()
 
     def do_activate(self):
         if self.options.toggle and (opened := self.get_windows()):
@@ -222,6 +229,7 @@ class Preview(Gtk.Application):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prewarm", action="store_true", help="initialize at login without opening a window")
     parser.add_argument("--toggle", action="store_true", help="toggle the app launcher from Hyprland")
     parser.add_argument("--fixture", action="store_true", help="use sample applications and simulate launching")
     parser.add_argument("--output", help="Hyprland output name")
@@ -229,7 +237,10 @@ def main():
     cfg = Path(os.environ.get("XDG_CONFIG_HOME", "~/.config")).expanduser()
     parser.add_argument("--palette", type=Path, default=cfg / "waybar" / "github-dark.css")
     options = parser.parse_args()
+    if options.prewarm and (options.fixture or options.output or options.seconds):
+        parser.error("--prewarm requires live, untimed session mode")
     options.anchor_x = None
+    options.toggle = options.toggle or options.prewarm
     app = Preview(options)
     result = app.run([])
     return 1 if app.startup_error else result

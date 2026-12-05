@@ -165,11 +165,19 @@ class LayerPopup(Gtk.ApplicationWindow):
         self.backdrops.clear()
         return False
 
+    def fit_content_height(self):
+        _, height, _, _ = self.get_child().measure(Gtk.Orientation.VERTICAL, self.panel_width)
+        self.set_default_size(self.panel_width, height)
+
     def reveal(self):
         if not self.get_visible() and not self.closing:
-            _, height, _, _ = self.get_child().measure(Gtk.Orientation.VERTICAL, self.panel_width)
-            self.set_default_size(self.panel_width, height)
+            self.fit_content_height()
+            # Map the popup before creating dismiss surfaces on every monitor.
+            self.set_visible(True)
+            GLib.idle_add(self.start_backdrops)
+
+    def start_backdrops(self):
+        if not self.closing:
             self.monitor_watch = self.monitors.connect("items-changed", self.sync_backdrops)
             self.sync_backdrops()
-            # Wayland activation is deferred until the user interacts with the popup.
-            self.set_visible(True)
+        return GLib.SOURCE_REMOVE

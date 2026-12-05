@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-if gdbus call --session --timeout 1 --dest local.desktop.NotificationHistory \
+if [ "$#" -eq 0 ] && gdbus call --session --timeout 1 --dest local.desktop.NotificationHistory \
     --object-path /local/desktop/NotificationHistory \
     --method org.freedesktop.Application.Activate '{}' >/dev/null 2>&1; then
     exit 0
@@ -11,4 +11,4 @@ if [ -d "$typelibs" ]; then
     export GI_TYPELIB_PATH="$typelibs${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"
 fi
 export GSK_RENDERER="${GSK_RENDERER:-cairo}"
-exec "$dir/preview" --toggle --inherit-notification-layer
+exec "$dir/preview" --toggle --inherit-notification-layer "$@"

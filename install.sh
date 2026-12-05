@@ -44,7 +44,7 @@ fi
 if "$install_packages"; then
     sudo apt-get --no-remove --no-upgrade install \
         hyprland hyprland-qtutils xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-        hyprpaper hypridle hyprlock waybar fuzzel mako-notifier policykit-1-gnome \
+        hyprpaper hypridle hyprlock wlsunset waybar fuzzel mako-notifier policykit-1-gnome \
         network-manager-applet blueman cliphist nwg-clipman pavucontrol pulseaudio-utils \
         pipewire-bin wireplumber wl-clipboard grim slurp wf-recorder xdg-user-dirs libnotify-bin playerctl ghostty nautilus \
         ubuntu-wallpapers fonts-font-awesome fonts-firacode git python3 \

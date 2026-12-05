@@ -2,16 +2,27 @@
 set -euo pipefail
 
 if [[ "${1:-}" == --autostart ]]; then
-    # Leave time for the first frame and session applications to start.
+    # Let the login transition settle before loading a compositor plugin.
     sleep 2
-    for attempt in {1..10}; do
-        monitors=$(hyprctl -j monitors 2>/dev/null) || monitors=
-        if [[ "$monitors" == *'"name"'* ]]; then
-            break
+    previous=
+    stable_samples=0
+    for attempt in {1..12}; do
+        monitors=$(hyprctl -j monitors 2>/dev/null | jq -ce '
+            map(select(.dpmsStatus != false) | [.name, .width, .height, .refreshRate, .scale, .transform])
+            | sort | select(length > 0)
+        ' 2>/dev/null) || monitors=
+        if [[ -n "$monitors" && "$monitors" == "$previous" ]]; then
+            (( ++stable_samples ))
+            if (( stable_samples == 2 )); then
+                break
+            fi
+        else
+            stable_samples=0
         fi
-        if (( attempt == 10 )); then
-            printf 'No active Hyprland display. Skipping scrolling autostart.\n' >&2
-            exit 1
+        previous=$monitors
+        if (( attempt == 12 )); then
+            printf 'Hyprland displays did not settle. Keeping the default layout.\n' >&2
+            exit 0
         fi
         sleep 1
     done

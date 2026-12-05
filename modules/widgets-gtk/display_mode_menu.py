@@ -29,7 +29,7 @@ def label(text, style, *, wrap=False):
 
 class DisplayMenu(LayerPopup):
     def __init__(self, app, options, prompt):
-        super().__init__(app, options, title="Display mode", namespace="notifications", preferred_width=418)
+        super().__init__(app, options, title="Display mode", namespace="desktop-widgets", preferred_width=418)
         Layer.set_anchor(self, Layer.Edge.TOP, False)
         Layer.set_anchor(self, Layer.Edge.LEFT, False)
         Layer.set_margin(self, Layer.Edge.TOP, 0)

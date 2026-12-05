@@ -30,6 +30,7 @@ class Action:
 
 
 SETTINGS = Action("Settings", "preferences-system-symbolic", ("gnome-control-center",))
+RELOAD = Action("Reload Hyprland", "view-refresh-symbolic", ("hyprctl", "reload"))
 POWER = (
     Action("Lock", "system-lock-screen-symbolic", ("loginctl", "lock-session")),
     Action("Suspend", "media-playback-pause-symbolic", ("systemctl", "suspend")),
@@ -72,8 +73,11 @@ def window_matches(current, selected):
 
 class UbuntuMenu(LayerPopup):
     def __init__(self, app, options):
+        namespace = "notifications" if options.inherit_notification_layer else "desktop-widget-ubuntu-preview"
+        if options.toggle:
+            namespace = "desktop-widgets"
         super().__init__(app, options, title="Ubuntu menu", preferred_width=WIDTH, left_aligned=True,
-                         namespace="notifications" if options.inherit_notification_layer else "desktop-widget-ubuntu-preview")
+                         namespace=namespace)
         self.options = options
         self.confirm_from = "home"
 
@@ -112,6 +116,7 @@ class UbuntuMenu(LayerPopup):
         system.add_css_class("ubuntu-group")
         settings = self.action_row(SETTINGS)
         system.append(settings)
+        system.append(self.action_row(RELOAD))
         system.append(self.row("Force Quit…", "process-stop-symbolic", self.show_picker, danger=True))
         home.append(system)
         for action in POWER:
@@ -259,7 +264,9 @@ class UbuntuMenu(LayerPopup):
 
 class Preview(Gtk.Application):
     def __init__(self, options):
-        if options.toggle:
+        if options.prewarm:
+            super().__init__(application_id="local.desktop.UbuntuMenu", flags=Gio.ApplicationFlags.IS_SERVICE)
+        elif options.toggle:
             super().__init__(application_id="local.desktop.UbuntuMenu")
         else:
             super().__init__(application_id="local.desktop.UbuntuMenuPreview",
@@ -269,6 +276,11 @@ class Preview(Gtk.Application):
         self.style_loaded = False
         if options.toggle:
             self.set_inactivity_timeout(300_000)
+
+    def do_startup(self):
+        Gtk.Application.do_startup(self)
+        if self.options.prewarm:
+            self.hold()
 
     def do_activate(self):
         windows = self.get_windows()
@@ -299,6 +311,7 @@ class Preview(Gtk.Application):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prewarm", action="store_true", help="initialize without opening the menu")
     parser.add_argument("--toggle", action="store_true", help="toggle the menu from Waybar")
     parser.add_argument("--fixture", action="store_true", help="use sample windows and simulate system actions")
     parser.add_argument("--output", help="Hyprland output name")
@@ -307,6 +320,9 @@ def main():
     cfg = Path(os.environ.get("XDG_CONFIG_HOME", "~/.config")).expanduser()
     parser.add_argument("--palette", type=Path, default=cfg / "waybar" / "github-dark.css")
     options = parser.parse_args()
+    if options.prewarm and (options.fixture or options.output or options.anchor_x is not None or options.seconds):
+        parser.error("--prewarm requires live, untimed session mode")
+    options.toggle = options.toggle or options.prewarm
     options.inherit_notification_layer = True
     app = Preview(options)
     result = app.run([])
