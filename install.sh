@@ -61,20 +61,48 @@ if [[ -f "$config_dir/hypr/local.conf" ]]; then
 fi
 if [[ -n "$wallpaper" ]]; then
     cp -- "$wallpaper" "$stage/hypr/wallpaper"
-    wallpaper="$config_dir/hypr/wallpaper"
-elif [[ -f "$config_dir/hypr/wallpaper" ]]; then
-    wallpaper="$config_dir/hypr/wallpaper"
-else
-    wallpaper="$default_wallpaper"
 fi
-python3 - "$wallpaper" "$stage/hypr" <<'PY'
+python3 - "$wallpaper" "$default_wallpaper" "$config_dir/hypr" "$stage/hypr" <<'PY'
 from pathlib import Path
+import re
 import sys
 
-wallpaper, hypr_dir = sys.argv[1:]
+
+def configured_wallpaper(config):
+    if not config.is_file():
+        return None
+
+    blocks = re.findall(r"^\s*wallpaper\s*\{([^{}]*)\}", config.read_text(), re.MULTILINE)
+    if len(blocks) != 1:
+        return None
+
+    values = {}
+    for line in blocks[0].splitlines():
+        key, separator, value = line.partition("=")
+        if separator:
+            values[key.strip()] = value.strip()
+    if values.get("monitor") or not values.get("path"):
+        return None
+
+    image = Path(values["path"]).expanduser()
+    if image.is_absolute() and image.is_file():
+        return image
+    return None
+
+
+requested, default, installed, staged = sys.argv[1:]
+installed = Path(installed)
+managed = installed / "wallpaper"
+if requested:
+    wallpaper = managed
+else:
+    wallpaper = configured_wallpaper(installed / "hyprpaper.conf")
+    if wallpaper is None:
+        wallpaper = managed if managed.is_file() else Path(default)
+
 for filename in ("hyprpaper.conf", "hyprlock.conf"):
-    config = Path(hypr_dir) / filename
-    config.write_text(config.read_text().replace("@WALLPAPER@", wallpaper))
+    config = Path(staged) / filename
+    config.write_text(config.read_text().replace("@WALLPAPER@", str(wallpaper)))
 PY
 
 python3 - "$stage/waybar/config.jsonc" "$config_dir/waybar/icons" <<'RENDER_WAYBAR'
