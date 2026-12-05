@@ -4,15 +4,19 @@ A GitHub Dark desktop with Waybar and standalone GTK4 widgets, a Fuzzel launcher
 
 ## Screenshots
 
-Screenshots from a running Hyprland session, with personal details removed.
+Three views from a running Hyprland session.
 
-**Desktop** · Waybar, the focused-window gradient, Ghostty, and GNOME Files.
+**Desktop**
 
-![GitHub Dark Hyprland desktop with Waybar above tiled Ghostty and GNOME Files windows](docs/screenshots/desktop.png)
+![Hyprland desktop with Waybar and a dusk wallpaper](docs/screenshots/2026-12-05_19-07-11_2d29d29e.png)
 
-**Spotify widget** · Click the now-playing item in Waybar to open playback controls.
+**Application launcher**
 
-![Compact Spotify widget showing playback, seek, shuffle, and repeat controls](docs/screenshots/spotify-widget.png)
+![GTK application launcher showing a Ghostty search result](docs/screenshots/2026-12-05_19-07-31_e2ff211c.png)
+
+**Spotify widget**
+
+![Compact Spotify playback controls open beneath Waybar](docs/screenshots/2026-12-05_19-12-15_e1830067.png)
 
 ## Install
 
