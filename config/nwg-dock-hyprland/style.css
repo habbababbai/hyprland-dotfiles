@@ -1,10 +1,12 @@
+@import url("github-dark.css");
+
 window {
     background: transparent;
 }
 
 #box {
-    background: rgba(17, 24, 39, 0.62);
-    border: 1px solid rgba(217, 208, 191, 0.21);
+    background: alpha(@gh_base, 0.62);
+    border: 1px solid alpha(@gh_text, 0.21);
     border-radius: 18px;
     padding: 7px 9px;
 }
@@ -16,13 +18,13 @@ button {
     border-radius: 11px;
     padding: 5px;
     margin: 0 2px;
-    color: #d9d0bf;
+    color: @gh_text;
 }
 
 button:hover {
-    background: rgba(137, 173, 215, 0.17);
+    background: alpha(@gh_blue, 0.17);
 }
 
 #active {
-    border-bottom-color: #89add7;
+    border-bottom-color: @gh_blue;
 }

@@ -1,24 +1,24 @@
 /* Opaque GitHub Dark chrome for dark-mode libadwaita applications. */
 @media (prefers-color-scheme: dark) {
     :root {
-        --window-bg-color: #192233;
-        --window-fg-color: #d9d0bf;
-        --view-bg-color: #101522;
-        --view-fg-color: #d9d0bf;
-        --headerbar-bg-color: #111827;
-        --headerbar-backdrop-color: #111827;
-        --headerbar-fg-color: #d9d0bf;
-        --sidebar-bg-color: #192233;
-        --sidebar-backdrop-color: #192233;
-        --sidebar-fg-color: #d9d0bf;
-        --accent-bg-color: #89add7;
-        --accent-fg-color: #101522;
-        --accent-color: #89add7;
+        --window-bg-color: #161b22;
+        --window-fg-color: #c9d1d9;
+        --view-bg-color: #010409;
+        --view-fg-color: #c9d1d9;
+        --headerbar-bg-color: #101216;
+        --headerbar-backdrop-color: #101216;
+        --headerbar-fg-color: #c9d1d9;
+        --sidebar-bg-color: #161b22;
+        --sidebar-backdrop-color: #161b22;
+        --sidebar-fg-color: #c9d1d9;
+        --accent-bg-color: #6ca4f8;
+        --accent-fg-color: #010409;
+        --accent-color: #6ca4f8;
     }
 
     tabbar tabbox tab:selected {
-        background-color: #29394f;
-        color: #d9d0bf;
-        box-shadow: inset 0 -2px #89add7;
+        background-color: #21262d;
+        color: #c9d1d9;
+        box-shadow: inset 0 -2px #6ca4f8;
     }
 }
