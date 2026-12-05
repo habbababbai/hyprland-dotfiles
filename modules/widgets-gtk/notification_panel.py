@@ -163,9 +163,10 @@ class HistoryPanel(LayerPopup):
     def start(self):
         if self.options.fixture:
             self.update(FIXTURES)
-            self.reveal()
         else:
+            self.show_message("Loading…")
             self.refresh()
+        self.reveal()
 
     def reveal(self):
         if self.get_visible() or self.closing:
@@ -275,7 +276,6 @@ class HistoryPanel(LayerPopup):
             self.show_message("")
         except (GLib.Error, subprocess.SubprocessError, ValueError, KeyError, OSError):
             self.show_message("Could not read or update Mako notifications.")
-        self.reveal()
         return GLib.SOURCE_REMOVE
 
     def show_message(self, message):
@@ -395,7 +395,9 @@ class HistoryPanel(LayerPopup):
 
 class Preview(Gtk.Application):
     def __init__(self, options):
-        if options.toggle:
+        if options.prewarm:
+            super().__init__(application_id="local.desktop.NotificationHistory", flags=Gio.ApplicationFlags.IS_SERVICE)
+        elif options.toggle:
             super().__init__(application_id="local.desktop.NotificationHistory")
         else:
             super().__init__(application_id="local.desktop.NotificationPreview",
@@ -405,6 +407,11 @@ class Preview(Gtk.Application):
         self.style_loaded = False
         if options.toggle:
             self.set_inactivity_timeout(300_000)
+
+    def do_startup(self):
+        Gtk.Application.do_startup(self)
+        if self.options.prewarm:
+            self.hold()
 
     def do_activate(self):
         windows = self.get_windows()
@@ -431,6 +438,7 @@ class Preview(Gtk.Application):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prewarm", action="store_true", help="initialize without opening a window")
     parser.add_argument("--toggle", action="store_true", help="toggle the Waybar history panel")
     parser.add_argument("--fixture", action="store_true", help="use sample notifications")
     parser.add_argument("--inherit-notification-layer", action="store_true",
@@ -441,6 +449,9 @@ def main():
     cfg = Path(os.environ.get("XDG_CONFIG_HOME", "~/.config")).expanduser()
     parser.add_argument("--palette", type=Path, default=cfg / "waybar" / "github-dark.css")
     options = parser.parse_args()
+    if options.prewarm and (options.fixture or options.output or options.anchor_x is not None or options.seconds):
+        parser.error("--prewarm requires live, untimed session mode")
+    options.toggle = options.toggle or options.prewarm
     app = Preview(options)
     result = app.run([])
     return 1 if app.startup_error else result
