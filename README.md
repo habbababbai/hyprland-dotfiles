@@ -28,6 +28,8 @@ Save your work and log out. Select **Hyprland** in the login-screen session menu
 
 ## Personalize
 
+- For a second machine and optional system-wide styling, see the [theme rollout guide](docs/theme-rollout.md).
+
 - To make workspace icons follow window positions, see the [optional Waybar patch](docs/waybar-window-order.md).
 
 - To bring the same wallpaper to another machine, copy the image separately and run `bash install.sh --wallpaper /path/to/image.jpg`. The dark Ubuntu wallpaper is the default. The installer keeps a private local copy of any image you choose.
