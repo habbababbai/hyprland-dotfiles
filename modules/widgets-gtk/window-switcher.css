@@ -1,0 +1,44 @@
+.widget-panel .switcher-search {
+    min-height: 38px;
+    padding: 0 9px;
+    background: alpha(@gh_inset, 0.62);
+    color: @gh_text;
+    border: 1px solid @gh_border;
+    border-radius: 8px;
+    box-shadow: none;
+    outline: none;
+}
+.keyboard-active .widget-panel .switcher-search:focus-within { border-color: @gh_blue; }
+
+.widget-panel .switcher-list {
+    background: transparent;
+    color: @gh_text;
+}
+.widget-panel .switcher-list > row {
+    min-height: 47px;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+.widget-panel .switcher-list > row:hover { background-color: alpha(@gh_raised, 0.86); }
+.widget-panel .switcher-list > row:selected {
+    background: alpha(@gh_selection, 0.88);
+    border-color: alpha(@gh_blue, 0.62);
+    color: @gh_text;
+}
+.widget-panel .switcher-list > row:focus-visible {
+    outline: 2px solid @gh_blue;
+    outline-offset: -2px;
+}
+.widget-panel .switcher-list > row.switcher-section {
+    min-height: 0;
+    padding: 9px 5px 3px;
+    color: @gh_muted;
+    font-size: 11px;
+    font-weight: 650;
+    background-color: transparent;
+}
+.widget-panel .switcher-title { font-weight: 600; }
+.widget-panel .switcher-app { color: @gh_muted; font-size: 12px; }
+.widget-panel .switcher-current { color: @gh_blue; }
+.widget-panel .switcher-status { color: @gh_muted; padding: 6px 5px; }

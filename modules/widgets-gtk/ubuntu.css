@@ -1,0 +1,19 @@
+.widget-panel .ubuntu-heading {
+    border-bottom: 1px solid alpha(@gh_border, 0.74);
+    padding: 4px 5px 11px;
+}
+.widget-panel .ubuntu-group {
+    border-bottom: 1px solid alpha(@gh_border, 0.65);
+    padding-bottom: 6px;
+}
+.widget-panel button.ubuntu-row {
+    min-height: 34px;
+    padding: 0 7px;
+}
+.widget-panel .ubuntu-row image { color: @gh_muted; }
+.widget-panel .ubuntu-row:hover image { color: @gh_blue; }
+.widget-panel .danger image, .widget-panel .danger-action { color: @gh_red; }
+.widget-panel .danger:hover { background-color: alpha(@gh_red, 0.12); }
+.widget-panel button.confirm { border-color: @gh_border; }
+.widget-panel .confirmation-copy { color: @gh_text; }
+.widget-panel .ubuntu-status { color: @gh_orange; font-size: 12px; }

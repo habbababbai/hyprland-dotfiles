@@ -1,0 +1,102 @@
+.widget-panel .widget-muted, .widget-panel .calendar-other {
+    color: @gh_muted;
+    font-size: 12px;
+}
+.widget-panel .section-heading, .widget-panel .calendar-month {
+    color: @gh_blue;
+    font-weight: 650;
+}
+.widget-panel .calendar-month { margin-left: 7px; }
+.widget-panel .calendar-header, .widget-panel .calendar-week {
+    color: @gh_muted;
+    font-size: 11px;
+}
+.widget-panel .calendar-week { color: @gh_blue; }
+.widget-panel .calendar-today {
+    background: alpha(@gh_blue, 0.26);
+    border: 1px solid alpha(@gh_blue, 0.68);
+    border-radius: 6px;
+    color: @gh_text;
+    font-weight: 700;
+}
+.widget-panel .switcher-list {
+    background: transparent;
+    color: @gh_text;
+}
+.widget-panel .compact-rows > row { padding: 6px 7px; border-radius: 6px; }
+.widget-panel .compact-rows > row:hover { background: @gh_raised; }
+.widget-panel scale trough {
+    min-height: 5px;
+    background: @gh_raised;
+    border-radius: 5px;
+}
+.widget-panel scale highlight {
+    background: @gh_blue;
+    border-radius: 5px;
+}
+.widget-panel scale slider {
+    background: @gh_text;
+    border-color: @gh_border;
+    min-width: 13px;
+    margin: -4px 0;
+    min-height: 13px;
+}
+.widget-panel .media-card {
+    padding: 9px;
+    border-radius: 9px;
+    background: alpha(@gh_surface, 0.75);
+}
+.widget-panel .media-art {
+    border-radius: 7px;
+    background: @gh_raised;
+}
+.widget-panel .track-title {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.tray-panel .switcher-list > row { padding: 2px 0; background: transparent; }
+.tray-panel .switcher-list button { background: transparent; border-color: transparent; }
+.tray-panel .switcher-list button:hover { background: alpha(@gh_text, 0.07); }
+
+.wifi-panel .wifi-current {
+    padding: 11px;
+    background: alpha(@gh_text, 0.055);
+    border-radius: 8px;
+}
+.wifi-panel .wifi-current image { color: @gh_blue; }
+.wifi-panel .wifi-name { font-weight: 650; }
+.wifi-panel switch:checked { background: @gh_emphasis; }
+
+.capture-panel .heading { font-size: 19px; }
+.capture-panel .capture-modes {
+    padding: 4px;
+    border-radius: 9px;
+    background: alpha(@gh_inset, 0.45);
+}
+.capture-panel .capture-mode { background: transparent; border-color: transparent; }
+.capture-panel .capture-mode:checked {
+    color: @gh_text;
+    background: alpha(@gh_blue, 0.18);
+    border-color: alpha(@gh_blue, 0.25);
+}
+.capture-panel .capture-card {
+    padding: 17px 7px;
+    border-radius: 9px;
+    background: alpha(@gh_text, 0.045);
+    border: 1px solid alpha(@gh_text, 0.12);
+}
+.capture-panel .capture-card:hover, .capture-panel .capture-card:focus-visible,
+.capture-panel .capture-display:hover {
+    background: alpha(@gh_blue, 0.10);
+    border-color: alpha(@gh_blue, 0.45);
+}
+.capture-panel .capture-card image, .capture-panel .capture-display image { color: @gh_blue; }
+.capture-panel .capture-card-title { font-weight: 650; }
+.capture-panel .capture-display { padding: 10px; }
+.capture-panel .capture-recording image { color: @gh_red; }
+.wifi-panel button.wifi-settings:hover {
+    background: alpha(@gh_text, 0.06);
+    border-color: transparent;
+    box-shadow: none;
+}

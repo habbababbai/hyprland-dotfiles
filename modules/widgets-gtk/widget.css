@@ -1,0 +1,48 @@
+window.widget-surface {
+    background: transparent;
+}
+
+window.widget-dismiss {
+    /* Keep a buffer mapped so Wayland can route clicks to the backdrop. */
+    background: rgba(0, 0, 0, 0.004);
+}
+
+.widget-panel {
+    background-color: alpha(@gh_base, 0.68);
+    color: @gh_text;
+    border: 1px solid alpha(@gh_border, 0.94);
+    border-radius: 14px;
+    font-family: Inter, sans-serif;
+    font-size: 13px;
+}
+
+.widget-panel .heading {
+    color: @gh_text;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.widget-panel button {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    box-shadow: none;
+    color: @gh_text;
+    min-height: 25px;
+    min-width: 20px;
+    padding: 1px 8px;
+    text-shadow: none;
+}
+
+.widget-panel button:hover { background-color: @gh_raised; }
+.widget-panel button:active { background-color: @gh_selection; }
+.widget-panel button:focus-visible, .widget-panel switch:focus-visible {
+    outline: 2px solid @gh_blue;
+    outline-offset: -2px;
+}
+.widget-panel button:checked {
+    background-color: @gh_raised;
+    border-color: @gh_border;
+    color: @gh_blue;
+}
+.widget-panel button:disabled { color: @gh_subtle; }

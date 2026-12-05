@@ -1,0 +1,28 @@
+.widget-panel .switcher-app {
+    color: @gh_muted;
+    font-size: 12px;
+}
+.widget-panel .caffeinate-active,
+.widget-panel .caffeinate-current {
+    color: @gh_green;
+}
+.widget-panel .switcher-list {
+    background: transparent;
+    color: @gh_text;
+}
+.widget-panel .caffeinate-options > row {
+    min-height: 28px;
+    padding: 3px 8px;
+    border-radius: 7px;
+}
+.widget-panel .caffeinate-options > row:hover {
+    background: alpha(@gh_raised, 0.88);
+}
+.widget-panel .caffeinate-options > row:focus-visible {
+    outline: 2px solid @gh_blue;
+    outline-offset: -2px;
+}
+.widget-panel .caffeinate-error {
+    color: @gh_orange;
+    font-size: 12px;
+}

@@ -3,14 +3,26 @@
     "position": "top",
     "height": 36,
     "margin": "0 0 0 0",
-    "spacing": 3,
-    "modules-left": ["custom/power", "custom/windows", "hyprland/workspaces"],
-    "modules-right": ["mpris", "hyprland/window", "tray", "custom/mail", "pulseaudio", "idle_inhibitor", "custom/clipboard", "custom/capture", "custom/notifications", "battery", "clock"],
-    "hyprland/workspaces": {"on-click": "activate"},
+    "spacing": 2,
+    "fixed-center": true,
+    "modules-left": ["custom/power", "hyprland/window", "custom/windows", "hyprland/workspaces"],
+    "modules-center": ["mpris"],
+    "modules-right": ["group/tray-host", "custom/tray", "pulseaudio", "custom/clipboard", "custom/capture", "custom/notifications", "custom/caffeinate", "custom/mail", "network", "battery", "clock"],
+    "hyprland/workspaces": {
+        "format": "{name}{windows}",
+        "on-click": "activate",
+        "workspace-taskbar": {
+            "sort-by-position": true,
+            "enable": true,
+            "update-active-window": true,
+            "on-click-window": "hyprctl dispatch focuswindow address:{address}",
+            "icon-size": 16
+        }
+    },
     "custom/windows": {
         "format": "",
         "tooltip-format": "Switch windows",
-        "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" windows"
+        "on-click": "\"$HOME/.local/share/hyprland-desktop/widgets-gtk/preview-window-switcher\" --toggle || python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" windows"
     },
     "mpris": {
         "player": "spotify",
@@ -22,7 +34,7 @@
             "stopped": ""
         },
         "tooltip-format": "{artist} — {title}\nClick for controls · Middle click to play or pause\nRight click for next track · Scroll to seek",
-        "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" spotify",
+        "on-click": "\"$HOME/.local/share/hyprland-desktop/widgets-gtk/waybar-widget\" spotify || python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" spotify",
         "on-click-middle": "playerctl --player=spotify play-pause",
         "on-click-right": "playerctl --player=spotify next",
         "on-scroll-up": "playerctl --player=spotify position 10+",
@@ -31,10 +43,33 @@
     "hyprland/window": {
         "separate-outputs": true,
         "format": "{title}",
-        "max-length": 36,
+        "max-length": 28,
         "tooltip": true,
-        "icon": false
+        "icon": true,
+        "icon-size": 18
     },
+    "network": {
+        "interface": "wl*",
+        "format-wifi": "",
+        "format-disconnected": "",
+        "tooltip-format-wifi": "{essid} · {signalStrength}%",
+        "tooltip-format-disconnected": "Wi-Fi disconnected",
+        "on-click": "\"$HOME/.local/share/hyprland-desktop/widgets-gtk/waybar-widget\" network"
+    },
+    "custom/tray": {
+        "format": "<span size=\"large\"></span> Tray",
+        "tooltip-format": "Open tray apps",
+        "on-click": "\"$HOME/.local/share/hyprland-desktop/widgets-gtk/waybar-widget\" tray"
+    },
+    "group/tray-host": {
+        "orientation": "horizontal",
+        "modules": ["custom/tray-host-spacer", "tray"],
+        "drawer": {
+            "click-to-reveal": true,
+            "transition-duration": 0
+        }
+    },
+    "custom/tray-host-spacer": { "format": "" },
     "tray": {
         "icon-size": 16,
         "spacing": 8,
@@ -52,10 +87,10 @@
         "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" mail"
     },
     "pulseaudio": {
-        "format": "<span foreground=\"#6ca4f8\">{icon}</span>  {volume}%",
-        "format-muted": "  Muted",
+        "format": "<span size=\"large\">{icon}</span> {volume}%",
+        "format-muted": "<span size=\"large\"></span> Muted",
         "tooltip-format": "Left click to switch output · Right click to mute",
-        "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" audio-outputs",
+        "on-click": "\"$HOME/.local/share/hyprland-desktop/widgets-gtk/waybar-widget\" audio || python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" audio-outputs",
         "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "format-icons": {
             "default": [
@@ -65,19 +100,18 @@
             ]
         }
     },
-    "idle_inhibitor": {
-        "format": "{icon}",
-        "format-icons": {
-            "activated": "",
-            "deactivated": ""
-        },
-        "tooltip-format-activated": "Caffeinate is on · Click to restore idle locking",
-        "tooltip-format-deactivated": "Caffeinate is off · Click to prevent idle locking"
+    "custom/caffeinate": {
+        "exec": "/usr/bin/python3 -B \"$HOME/.local/share/hyprland-desktop/widgets-gtk/caffeinate_status.py\"",
+        "return-type": "json",
+        "interval": 2,
+        "format": "{}",
+        "exec-on-event": false,
+        "on-click": "\"$HOME/.local/share/hyprland-desktop/widgets-gtk/preview-caffeinate\" --toggle </dev/null >/dev/null 2>&1 &"
     },
     "custom/clipboard": {
         "format": "",
         "tooltip-format": "Left click to browse · Right click to clear",
-        "on-click": "nwg-clipman",
+        "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/nwg-clipman/clipboard-history\"",
         "on-click-right": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" clear-clipboard"
     },
     "custom/capture": {
@@ -85,28 +119,24 @@
         "return-type": "json",
         "interval": 2,
         "tooltip-format": "Screenshot or record",
-        "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/capture.py\"",
+        "on-click": "\"$HOME/.local/share/hyprland-desktop/widgets-gtk/waybar-widget\" capture || python3 \"$HOME/.local/share/hyprland-desktop/scripts/capture.py\"",
         "format-icons": {
             "idle": "",
             "recording": ""
         },
-        "format": "{icon} {text}"
+        "format": "<span size=\"large\">{icon}</span>{text}"
     },
     "custom/notifications": {
-        "exec": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" notification-status",
+        "exec": "/usr/bin/python3 -B \"$HOME/.local/share/hyprland-desktop/widgets-gtk/notification_badge.py\"",
         "return-type": "json",
-        "interval": 5,
-        "on-click": "python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" notifications",
+        "interval": 2,
+        "on-click": "\"$HOME/.local/share/hyprland-desktop/widgets-gtk/waybar-notifications\" || python3 \"$HOME/.local/share/hyprland-desktop/scripts/desktop-menu.py\" notifications",
         "on-click-right": "makoctl mode -t do-not-disturb",
-        "format-icons": {
-            "normal": "",
-            "dnd": ""
-        },
-        "format": "{icon}"
+        "format": "{}"
     },
     "battery": {
-        "format": "<span foreground=\"#56d364\">{icon}</span>  {capacity}%",
-        "format-charging": "  {capacity}%",
+        "format": "<span size=\"large\">{icon}</span> {capacity}%",
+        "format-charging": "<span size=\"large\"></span> {capacity}%",
         "states": {
             "warning": 20,
             "critical": 10
@@ -120,12 +150,13 @@
         ]
     },
     "clock": {
-        "format": "<span foreground=\"#e3b341\"></span>  {:%a %d %b  %H:%M}",
-        "tooltip-format": "<tt>{calendar}</tt>"
+        "format": "<span size=\"large\"></span> {:%a %d %b  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "on-click": "\"$HOME/.local/share/hyprland-desktop/widgets-gtk/waybar-widget\" calendar"
     },
     "custom/power": {
         "format": " ",
-        "tooltip-format": "Power options",
-        "on-click": "bash \"$HOME/.local/share/hyprland-desktop/scripts/power-menu.sh\""
+        "tooltip-format": "Ubuntu menu",
+        "on-click": "\"$HOME/.local/share/hyprland-desktop/widgets-gtk/preview-ubuntu\" --toggle || bash \"$HOME/.local/share/hyprland-desktop/scripts/power-menu.sh\""
     }
 }

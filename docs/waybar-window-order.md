@@ -23,8 +23,9 @@ ninja -C waybar-src/build
 install -D -m 755 waybar-src/build/waybar "$HOME/.local/bin/waybar-window-order"
 ```
 
-Set `"sort-by-position": true` inside `"workspace-taskbar"` in your Waybar
-config. Keep the existing taskbar click and active-window settings. Change
+The supplied Waybar config already contains `"sort-by-position": true`
+inside `"workspace-taskbar"`. Ubuntu’s packaged Waybar ignores the custom
+option and keeps its default taskbar order. To activate positional ordering, change
 Hyprland's Waybar startup line to
 `exec-once = ~/.local/bin/waybar-window-order` and start a fresh session.
 
