@@ -100,3 +100,5 @@
     border-color: transparent;
     box-shadow: none;
 }
+
+.window-menu button { transition: background-color 140ms ease-out; }

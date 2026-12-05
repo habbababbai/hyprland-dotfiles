@@ -10,6 +10,7 @@ from windows import read, valid_client
 class WindowMenu(StatusPanel):
     def __init__(self, app, options):
         super().__init__(app, options, "Window", 284)
+        self.get_child().add_css_class("window-menu")
         self.window = (
             {"address": "0x1", "mapped": True, "title": "Sample window", "floating": False,
              "fullscreen": 0, "workspace": {"id": 2}}

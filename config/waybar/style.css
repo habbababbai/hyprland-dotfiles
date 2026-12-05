@@ -129,6 +129,8 @@ window#waybar {
     min-width: 0;
     min-height: 0;
 }
+#window { transition: background-color 140ms ease-out; }
+#window:hover { background-color: alpha(@gh_text, 0.10); }
 window#waybar.empty #window { padding: 0; }
 
 #custom-windows { color: @gh_blue; }
