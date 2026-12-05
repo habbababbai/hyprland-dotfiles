@@ -28,6 +28,8 @@
 | Super+F | Toggle fullscreen |
 | Super+V | Toggle floating |
 | Super+Left / Right / Up / Down | Focus a window in that direction |
+| Super+Shift+Left / Right | Snap the only tiled window on the workspace to that half of the screen |
+| Super+Shift+Down | Return a snapped window to tiling |
 | Super+Left mouse drag | Move a window |
 | Super+Right mouse drag | Resize a window |
 | Super+1 through Super+9 | Switch to that workspace |
