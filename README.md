@@ -1,16 +1,18 @@
 # Hyprland desktop for Ubuntu
 
-A dark desktop with slate-blue Waybar, window borders, Fuzzel, and Mako, an auto-hiding dock, and matching GTK and Ghostty chrome. See the [binding guide](BINDINGS.md) for keyboard and bar controls.
+A GitHub Dark desktop with Waybar and standalone GTK4 widgets, a Fuzzel launcher and power menu, Mako notifications, and an auto-hiding dock. The theme also styles GTK 4 apps and Ghostty. See the [binding guide](BINDINGS.md) for keyboard and bar controls.
 
 ## Screenshots
 
-**Desktop** · Waybar, the focused-window gradient, Ghostty, and Files with sample folders.
+Screenshots from a running Hyprland session, with personal details removed.
 
-![Hyprland desktop with a slate-blue Waybar and sample Ghostty and Files windows](docs/screenshots/desktop.png)
+**Desktop** · Waybar, the focused-window gradient, Ghostty, and GNOME Files.
 
-**Power menu** · Midnight blue and Fira Code, shared with the app launcher.
+![GitHub Dark Hyprland desktop with Waybar above tiled Ghostty and GNOME Files windows](docs/screenshots/desktop.png)
 
-![Fuzzel power menu showing Lock, Suspend, Log out, Restart, and Power off](docs/screenshots/power-menu.png)
+**Spotify widget** · Click the now-playing item in Waybar to open playback controls.
+
+![Compact Spotify widget showing playback, seek, shuffle, and repeat controls](docs/screenshots/spotify-widget.png)
 
 ## Install
 
