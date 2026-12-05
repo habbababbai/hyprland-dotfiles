@@ -1,16 +1,16 @@
 # Hyprland desktop for Ubuntu
 
-A dark desktop with slate-blue Waybar, window borders, Fuzzel, and Mako, an auto-hiding dock, and matching GTK and Ghostty chrome. See the [binding guide](BINDINGS.md) for keyboard and bar controls.
+A GitHub Dark desktop for Ubuntu 26.04 LTS with Hyprland, a full-width Waybar, Fuzzel menus, Mako notifications, and an auto-hiding dock. See the [binding guide](BINDINGS.md) for keyboard and bar controls.
 
 ## Screenshots
 
-**Desktop** · Waybar, the focused-window gradient, Ghostty, and Files with sample folders.
+**Desktop** · The white Ubuntu menu, window switcher, and workspaces sit at the left of Waybar. The focused Ghostty window shows the blue-to-purple border.
 
-![Hyprland desktop with a slate-blue Waybar and sample Ghostty and Files windows](docs/screenshots/desktop.png)
+![GitHub Dark Hyprland desktop with a full-width Waybar and a demo Ghostty window](docs/screenshots/desktop.png)
 
-**Power menu** · Midnight blue and Fira Code, shared with the app launcher.
+**Power menu** · The Ubuntu button opens the themed Fuzzel menu for session actions.
 
-![Fuzzel power menu showing Lock, Suspend, Log out, Restart, and Power off](docs/screenshots/power-menu.png)
+![GitHub Dark Fuzzel menu showing Lock, Suspend, Log out, Restart, and Power off](docs/screenshots/power-menu.png)
 
 ## Install
 
