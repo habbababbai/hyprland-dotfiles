@@ -14,9 +14,8 @@ switcher() {
         --object-path /local/desktop/WindowSwitcher --method "org.gtk.Actions.$@"
 }
 
-if switcher Describe "$action" >/dev/null 2>&1; then
-    switcher Activate "$action" '[]' '{}' >/dev/null
-    exit
+if switcher Activate "$action" '[]' '{}' >/dev/null 2>&1; then
+    exit 0
 fi
 [ "$action" != commit ] || exit 0
 

@@ -31,7 +31,7 @@ def slider(limit, callback):
 
 class StatusPanel(LayerPopup):
     def __init__(self, app, options, title, width):
-        super().__init__(app, options, title=title, namespace="notifications", preferred_width=width)
+        super().__init__(app, options, title=title, namespace="desktop-widgets", preferred_width=width)
         self.options = options
         frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         frame.add_css_class("widget-panel")
@@ -66,9 +66,11 @@ class PollingPanel(StatusPanel):
 
     def start_polling(self):
         if self.executor:
+            self.message("Loading…")
+        self.reveal()
+        if self.executor:
             self.refresh()
-        else:
-            self.reveal()
+            self.refresh_timer = GLib.timeout_add(1250, self.refresh)
 
     def refresh(self):
         if self.job is None:
@@ -99,9 +101,6 @@ class PollingPanel(StatusPanel):
         except (OSError, ValueError, KeyError, GLib.Error, subprocess.SubprocessError) as error:
             self.message("Could not read or update this control.")
             print(error, flush=True)
-        if not self.get_visible():
-            self.reveal()
-            self.refresh_timer = GLib.timeout_add(1250, self.refresh)
         return GLib.SOURCE_REMOVE
 
     def debounce(self, key, callback):

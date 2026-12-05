@@ -72,8 +72,11 @@ def window_matches(current, selected):
 
 class UbuntuMenu(LayerPopup):
     def __init__(self, app, options):
+        namespace = "notifications" if options.inherit_notification_layer else "desktop-widget-ubuntu-preview"
+        if options.toggle:
+            namespace = "desktop-widgets"
         super().__init__(app, options, title="Ubuntu menu", preferred_width=WIDTH, left_aligned=True,
-                         namespace="notifications" if options.inherit_notification_layer else "desktop-widget-ubuntu-preview")
+                         namespace=namespace)
         self.options = options
         self.confirm_from = "home"
 

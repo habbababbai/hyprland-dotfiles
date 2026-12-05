@@ -86,7 +86,7 @@ class IdleHold:
 
 class Menu(LayerPopup):
     def __init__(self, app, options):
-        super().__init__(app, options, title="Caffeinate", namespace="notifications", preferred_width=318)
+        super().__init__(app, options, title="Caffeinate", namespace="desktop-widgets", preferred_width=318)
         self.app = app
         frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         frame.add_css_class("widget-panel")

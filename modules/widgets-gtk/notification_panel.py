@@ -95,8 +95,11 @@ def icon_for(notice, app, display):
 
 class HistoryPanel(LayerPopup):
     def __init__(self, app, options):
+        namespace = "notifications" if options.inherit_notification_layer else NAMESPACE
+        if options.toggle:
+            namespace = "desktop-widgets"
         super().__init__(app, options, title="Notifications", preferred_width=WIDTH,
-                         namespace="notifications" if options.inherit_notification_layer else NAMESPACE)
+                         namespace=namespace)
         self.options = options
         self.snapshot = None
         self.grouped = True

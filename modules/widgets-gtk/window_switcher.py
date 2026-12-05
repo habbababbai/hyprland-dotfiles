@@ -62,7 +62,7 @@ class AppIcons:
 
 class WindowSwitcher(LayerPopup):
     def __init__(self, app, options):
-        super().__init__(app, options, title="Window switcher", namespace="notifications",
+        super().__init__(app, options, title="Window switcher", namespace="desktop-widgets",
                          preferred_width=WIDTH)
         Layer.set_anchor(self, Layer.Edge.TOP, False)
         Layer.set_anchor(self, Layer.Edge.LEFT, False)
@@ -262,7 +262,9 @@ class WindowSwitcher(LayerPopup):
 
 class Preview(Gtk.Application):
     def __init__(self, options):
-        if options.toggle:
+        if options.prewarm:
+            super().__init__(application_id="local.desktop.WindowSwitcher", flags=Gio.ApplicationFlags.IS_SERVICE)
+        elif options.toggle:
             super().__init__(application_id="local.desktop.WindowSwitcher")
             self.set_inactivity_timeout(300_000)
         else:
@@ -275,6 +277,8 @@ class Preview(Gtk.Application):
 
     def do_startup(self):
         Gtk.Application.do_startup(self)
+        if self.options.prewarm:
+            self.hold()
         for name, handler in (("next", lambda *_: self.activate_cycle(1)),
                               ("previous", lambda *_: self.activate_cycle(-1)),
                               ("commit", self.commit_cycle)):
@@ -336,6 +340,7 @@ class Preview(Gtk.Application):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cycle", choices=("next", "previous"), help="start cycling through recent apps")
+    parser.add_argument("--prewarm", action="store_true", help="initialize at login without opening a window")
     parser.add_argument("--toggle", action="store_true", help="toggle the switcher from Waybar")
     parser.add_argument("--fixture", action="store_true", help="use sample windows")
     parser.add_argument("--output", help="Hyprland output name")
@@ -343,8 +348,10 @@ def main():
     cfg = Path(os.environ.get("XDG_CONFIG_HOME", "~/.config")).expanduser()
     parser.add_argument("--palette", type=Path, default=cfg / "waybar" / "github-dark.css")
     options = parser.parse_args()
+    if options.prewarm and (options.fixture or options.output or options.seconds or options.cycle):
+        parser.error("--prewarm requires live, untimed session mode")
     options.anchor_x = None
-    options.toggle = options.toggle or options.cycle is not None
+    options.toggle = options.toggle or options.prewarm or options.cycle is not None
     app = Preview(options)
     result = app.run([])
     return 1 if app.startup_error else result
