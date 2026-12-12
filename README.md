@@ -1,45 +1,49 @@
 # Hyprland desktop for Ubuntu
 
-A GitHub Dark desktop with Waybar and standalone GTK4 widgets, a Fuzzel launcher and power menu, Mako notifications, and an auto-hiding dock. The theme also styles GTK 4 apps and Ghostty. See the [binding guide](BINDINGS.md) for keyboard and bar controls.
+Quickshell runs the floating bar, launcher, notifications, window switcher and desktop widgets. The GitHub Dark palette pairs subtle graphite outlines with a light-to-deep blue border on focused windows. The bar reserves 44 pixels on each display, including the gap at the top.
 
-## Screenshots
+| Audio | Caffeinate |
+| --- | --- |
+| ![Audio output menu with the active device and volume slider](docs/screenshots/quickshell-audio.png) | ![Caffeinate timers and the active orange cup on the bar](docs/screenshots/quickshell-caffeinate.png) |
 
-Three views from a running Hyprland session.
+| Spotify | System menu |
+| --- | --- |
+| ![Compact Spotify player with enlarged transport controls and a seek slider](docs/screenshots/quickshell-spotify.png) | ![Ubuntu system menu with settings and session actions](docs/screenshots/quickshell-system.png) |
 
-**Desktop**
+**Super+F9** opens Capture. Choose a screenshot or recording, then select the display, window or area to capture.
 
-![Hyprland desktop with Waybar and a dusk wallpaper](docs/screenshots/2026-12-05_19-07-11_2d29d29e.png)
+![Capture panel with display, window and selection controls](docs/screenshots/quickshell-capture.png)
 
-**Application launcher**
+## Install on Ubuntu 26.04 LTS
 
-![GTK application launcher showing a Ghostty search result](docs/screenshots/2026-12-05_19-07-31_e2ff211c.png)
-
-**Spotify widget**
-
-![Compact Spotify playback controls open beneath Waybar](docs/screenshots/2026-12-05_19-12-15_e1830067.png)
-
-## Install
-
-Use Ubuntu 26.04 LTS with the Universe repository enabled. The configuration was validated with Hyprland 0.53.3 and targets its hyprlang syntax.
-
-Clone or copy this directory anywhere, then run as your desktop user.
+Enable Universe and install **FiraCode Nerd Font Mono** for the icons. Run the following command as your desktop user from a checkout of this repository.
 
 ```bash
 bash install.sh
 ```
 
-The installer uses APT for the desktop packages, builds the pinned dock release if the dock is missing, and backs up replaced configs under your config directory. Your existing Ghostty settings and Hyprland `local.conf` are preserved. Use `--config-only` if all dependencies are already installed.
+The installer uses APT for dependencies. It builds Quickshell 0.3.2 and nwg-dock-hyprland if missing. The Quickshell build uses private Qt headers. Rebuild against the installed Qt version after incompatible Qt updates. The configuration targets Hyprland 0.53.3.
 
-Save your work and log out. Select **Hyprland** in the login-screen session menu and sign in.
+If the dependencies are already installed, use `bash install.sh --config-only`. The installer requires a working `qs` on your session PATH or at `~/.local/opt/quickshell-0.3.2/bin/qs`. It validates the staged Hyprland configuration before replacing files and reports the backup directory. Existing Ghostty settings and `hypr/local.conf` are preserved.
+
+Save your work, log out, and select **Hyprland** at login. Quickshell starts automatically. If you have custom startup commands, disable any other panel or notification daemon so only one process owns notifications.
+
+## Everyday controls
+
+- **Super+Space** or **Super+D** opens the launcher. **Alt+Tab** cycles through windows.
+- Click the speaker to choose an output or drag the volume slider. Right-click to mute.
+- Click the track title for Spotify controls. Middle-click toggles playback and right-click skips ahead.
+- Click a tray entry or its ⋯ button to see app actions. Choose **Open application** for the default action.
+- Click the bell for notification history. Right-click to toggle Do Not Disturb.
+
+See the [binding guide](BINDINGS.md) and [Quickshell verification steps](modules/shell-quickshell/README.md). The installed shell and its helpers live under `~/.local/share/hyprland-desktop`.
 
 ## Personalize
 
 - For a second machine and optional system-wide styling, see the [theme rollout guide](docs/theme-rollout.md).
 
-- To make workspace icons follow window positions, see the [optional Waybar patch](docs/waybar-window-order.md).
-
 - To bring the same wallpaper to another machine, copy the image separately and run `bash install.sh --wallpaper /path/to/image.jpg`. The dark Ubuntu wallpaper is the default. The installer keeps a private local copy of any image you choose.
-- Hyprlock softly blurs the desktop wallpaper behind the clock, date, and password field. The lock screen, Waybar, Fuzzel, and notifications use Fira Code, with Nerd Font glyphs when available.
+- Hyprlock softly blurs the desktop wallpaper behind the clock, date, and password field. The lock screen and Quickshell share the Fira Code font family.
 - Put monitor layout, scaling, and local key overrides in `${XDG_CONFIG_HOME:-$HOME/.config}/hypr/local.conf`. Use `hyprctl monitors all` to find your outputs.
 - Dark-mode GTK 4 apps use the included GitHub Dark palette for toolbars, tabs, and sidebars. The stylesheet applies to dark GTK 4 apps in other sessions too.
 - The included Ghostty config uses compact tabs in the title bar. For an existing Ghostty setup, merge these GTK appearance settings into your config.
@@ -53,15 +57,3 @@ On Hyprland 0.53.3, run `bash enable-scrolling.sh` from an active Hyprland sessi
 ## License
 
 The original dotfiles, scripts, and artwork are available under the [MIT License](LICENSE). See [Third-party notices](THIRD_PARTY_NOTICES.md) for upstream credits and license terms.
-
-## Standalone Waybar widgets
-
-The desktop ships GTK4 widgets for the existing Waybar controls, with Mako
-continuing to show notifications. See [GTK widgets](modules/widgets-gtk/README.md)
-and [bindings](BINDINGS.md#waybar-widgets). The package-install path installs
-GTK4 layer-shell and its Python introspection bindings. With `--config-only`,
-install those dependencies separately if they are missing.
-
-The theme uses Hyprland window blur for GNOME Files, Image Viewer, and Settings
-by applying 94% active and 90% inactive opacity. Fullscreen keeps 100% opacity.
-The rule is in `config/hypr/desktop-ui.conf`.

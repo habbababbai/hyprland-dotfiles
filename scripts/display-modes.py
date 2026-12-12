@@ -4,6 +4,8 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import select
+import sys
 import subprocess
 import time
 
@@ -112,16 +114,21 @@ def restore_output(name, output):
     rule(name, settings)
 
 
-def choose(prompt, entries, timeout=None):
+def request(entries, current, timeout):
+    deadline = None if timeout is None else time.monotonic() + timeout
     try:
-        result = subprocess.run(
-            ["fuzzel", "--dmenu", "--prompt", prompt],
-            input="\n".join(entries) + "\n",
-            text=True, capture_output=True, timeout=timeout, check=False,
-        )
-    except subprocess.TimeoutExpired:
+        print(json.dumps({"choices": list(entries), "current": current, "deadline": deadline, "timeout": timeout}),
+              flush=True)
+    except BrokenPipeError:
         return None
-    return result.stdout.strip() if result.returncode == 0 else None
+
+    # EOF, timeout, or an unknown selection all take the existing rollback path.
+    wait = None if deadline is None else max(0, deadline - time.monotonic())
+    ready, _, _ = select.select([sys.stdin], [], [], wait)
+    if not ready:
+        return None
+    answer = sys.stdin.readline().rstrip("\n")
+    return answer if answer in entries else None
 
 
 def notify(message):
@@ -133,7 +140,7 @@ def menu():
     internal, external = display_pair(outputs)
     previous = current_mode(outputs, internal, external)
     modes = LABELS if external else {"internal": LABELS["internal"]}
-    selection = choose("Displays › ", modes.values())
+    selection = request(list(modes.values()), LABELS[previous], None)
     mode = next((name for name, label in modes.items() if label == selection), None)
     if mode is None or mode == previous:
         return None
@@ -141,7 +148,7 @@ def menu():
     try:
         apply(mode, internal, external)
         keep = "Keep this display mode"
-        if choose("Reverting in 15 seconds › ", [keep, "Revert"], timeout=15) == keep:
+        if request([keep, "Revert"], selection, 15) == keep:
             return (internal, external) if mode == "external" else None
     except (RuntimeError, subprocess.SubprocessError) as error:
         notify(str(error))

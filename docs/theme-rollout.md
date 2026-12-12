@@ -5,20 +5,20 @@ revision. Record the commit from each checkout with `git rev-parse HEAD`.
 Keep the second machine's own monitor, wallpaper, and keyboard settings.
 
 Back up the active configuration before applying the theme. Include Hyprland,
-Waybar, Fuzzel, Mako, nwg-dock, GTK, and Ghostty. Save a copy of the interface
+Quickshell, nwg-dock, GTK, and Ghostty. Save a copy of the interface
 settings with `dconf dump /org/gnome/desktop/interface/`.
 
 For a fresh Hyprland configuration with the desktop dependencies installed, run
 `bash install.sh --config-only` from the Hyprland checkout. On a customized
 desktop, first render the installer into a temporary home and compare the
 result with the active files. The full installer replaces the shared Hyprland
-and Waybar configs, so merge the theme changes into those files if you already
+and Quickshell configs, so merge the theme changes into those files if you already
 have custom bindings, autostarts, or modules.
 
 ```bash
 preview=$(mktemp -d)
 mkdir "$preview/home"
-HOME="$preview/home" XDG_CONFIG_HOME="$preview/config" bash install.sh --config-only
+PATH="$HOME/.local/opt/quickshell-0.3.2/bin:$PATH" HOME="$preview/home" XDG_CONFIG_HOME="$preview/config" bash install.sh --config-only
 ```
 
 The optional GTK3 stylesheet is at `theme/gtk-3.0/gtk.css`. Install it as
@@ -40,10 +40,9 @@ To select Bibata at Hyprland startup, add `env = XCURSOR_THEME,Bibata-Modern-Cla
 and `env = XCURSOR_SIZE,24` to your machine's Hyprland overrides. Keep the
 terminal and bar fonts from their respective configuration files.
 
-For window-position sorting, follow the [optional Waybar patch instructions](waybar-window-order.md).
 Apply the Ghostty colors separately through terminal-dotfiles in your normal
 chezmoi workflow.
 
-After applying, check the bar on each output, launch Fuzzel, and verify your
+After applying, check the bar on each output, open the launcher, and verify your
 shortcuts and display modes. Restore the backed-up files and interface settings
 if you need to revert. The installer also reports its own backup directory.

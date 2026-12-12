@@ -7,12 +7,12 @@
 | Shortcut | Action |
 | --- | --- |
 | Super+Enter | Open Ghostty |
-| Super+Space or Super+D | Open Fuzzel |
+| Super+Space or Super+D | Open the application launcher |
 | Super+C | Open VS Code |
 | Super+S | Open Spotify |
 | Super+E | Open Files |
 | Super+L | Lock the session |
-| Super+Shift+E | Open the power menu |
+| Super+Shift+E | Open the system menu |
 | Super+Shift+V | Browse clipboard history |
 | Super+Shift+Tab | Search and focus windows across monitors and workspaces |
 | Print or Super+Shift+S | Select an area and copy a screenshot |
@@ -43,31 +43,21 @@
 | Volume Up / Down | Change output volume by 5 percentage points |
 | Mute | Toggle output mute |
 
-## Waybar and dock
-
-The Ubuntu menu has a **Reload Hyprland** action. It reloads the config inside the current session.
-
-Left-click the focused window title to open its window menu. Middle-click to close that window. Right-click to open the window switcher. Both bars show the same focused window title.
-
-Click the moon near the clock to pause or resume Night Light. At Hyprland login, wlsunset starts in scheduled mode and uses the reference city for the system timezone to calculate sunrise and sunset.
-
-The left cluster starts with the Ubuntu power menu, then the window picker and workspaces.
+## Quickshell and dock
 
 | Control | Action |
 | --- | --- |
-| Workspace number | Switch to that workspace |
-| Window picker | Search open windows |
-| Tray | Open Wi-Fi, Bluetooth, or a running app's tray menu |
-| Mail | Open or focus Thunderbird |
-| Volume | Left-click to switch output or open the mixer. Right-click to mute |
-| Coffee cup | Toggle Caffeinate. Amber means idle locking is paused |
-| Clipboard | Left-click for history. Right-click to clear it with confirmation |
-| Spotify track | Left-click for playback, shuffle and repeat. Middle-click to play or pause, right-click for next, scroll to seek by 10 seconds |
-| Capture | Screenshot or silently record a display, focused window region, or selection. Click **Rec** to stop |
-| Notifications | Left-click for active and recent notifications. Right-click to toggle Do Not Disturb |
-| Clock | Hover to see the calendar |
-| Power | Open Lock, Suspend, Log out, Restart, and Power off |
-| Bottom center edge | Reveal the auto-hiding dock |
+| Super+F9 | Take a screenshot or start or stop recording |
+| Super+F10 | Select a display mode with timed rollback |
+| Alt+Tab or Alt+Shift+Tab | Cycle forward or backward and release Alt to focus |
+| Escape | Close the active widget |
+| Ubuntu icon | Open settings and session actions |
+| Clock | Open the calendar |
+| Bell | Open notification history, or right-click for Do Not Disturb |
+| Tray | Open app menus or activate a tray app |
+| Speaker | Adjust volume or select an output, or right-click to mute |
+| Spotify title | Open controls, middle-click to play or pause, right-click for next track |
+| Dock launcher | Open the same launcher as Super+Space |
 
 ## Optional scrolling layout
 
@@ -82,15 +72,3 @@ Run `bash enable-scrolling.sh` from a Hyprland 0.53.3 session to add the officia
 To set an exact width of 70% from a terminal, run `hyprctl dispatch layoutmsg 'colresize 0.70'`. Width changes apply to the whole column if windows are stacked together. To resize a floating window, use Super+right mouse drag.
 
 With the OmniWM Toshy keymap, Option+Shift+Left/Right moves the focused window horizontally and can split it out of a vertical stack.
-
-## Waybar widgets
-
-| Shortcut | Action |
-| --- | --- |
-| Super+D | Open the GTK app launcher |
-| Alt+Tab / Alt+Shift+Tab | Cycle apps in the centred switcher, then release Alt to select |
-| Super+F9 | Open Screenshot and Record controls |
-| Super+F10 | Open display mode controls for one built-in and one external display |
-
-Toshy mappings can forward Cmd+Space to Super+D, Cmd+Tab to Alt+Tab,
-and Cmd+Shift+5 to Super+F9. Configure those mappings per machine.
