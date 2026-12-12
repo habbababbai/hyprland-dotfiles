@@ -116,15 +116,30 @@ CenteredWidget {
             contentItem: RowLayout {
                 spacing: 11
 
-                Image {
+                Item {
                     Layout.preferredWidth: 24
                     Layout.preferredHeight: 24
-                    source: row.modelData.icon.startsWith("/") ? "file://" + row.modelData.icon
-                        : Quickshell.iconPath(row.modelData.icon || "application-x-executable", "application-x-executable")
-                    sourceSize.width: 48
-                    sourceSize.height: 48
-                    fillMode: Image.PreserveAspectFit
-                    mipmap: true
+
+                    Image {
+                        id: appIcon
+                        anchors.fill: parent
+                        readonly property string iconName: row.modelData.icon
+                        source: iconName.startsWith("/") ? "file://" + iconName
+                            : iconName ? Quickshell.iconPath(iconName, true) : ""
+                        sourceSize.width: 48
+                        sourceSize.height: 48
+                        fillMode: Image.PreserveAspectFit
+                        mipmap: true
+                    }
+
+                    Text {
+                        anchors.centerIn: parent
+                        visible: appIcon.status !== Image.Ready
+                        text: row.modelData.name.charAt(0).toUpperCase()
+                        color: Theme.blue
+                        font.family: Theme.fontFamily
+                        font.pixelSize: 16
+                    }
                 }
 
                 ColumnLayout {
@@ -142,7 +157,7 @@ CenteredWidget {
                     }
                     Text {
                         Layout.fillWidth: true
-                        text: row.modelData.comment || row.modelData.genericName
+                        text: (row.modelData.comment || row.modelData.genericName || "").split(/\\n|\n/)[0].trim()
                         visible: text.length > 0 && text !== row.modelData.name
                         color: Theme.muted
                         font.family: Theme.fontFamily

@@ -6,7 +6,6 @@ import Quickshell
 RowLayout {
     id: controls
     required property BarStatus status
-    property bool nativeNotifications: false
     property alias caffeineAnchor: caffeineControl
     property alias trayAnchor: trayControl
     property alias audioAnchor: audioControl
@@ -91,15 +90,6 @@ RowLayout {
         primaryAction: () => controls.openWidget("capture")
     }
     StatusButton {
-        visible: !controls.nativeNotifications
-        readonly property string badge: (controls.status.notifications.text ?? "").replace(/<[^>]*>/g, "")
-        glyph: badge.split(" ")[0]
-        text: badge.slice(glyph.length).trim()
-        hint: qsTr("Notifications · Right click to toggle Do Not Disturb")
-        primaryAction: () => controls.status.launch([controls.status.widgets + "waybar-notifications"], [controls.status.setup + "desktop-menu.py", "notifications"])
-        alternate: () => controls.status.launch(["makoctl", "mode", "-t", "do-not-disturb"])
-    }
-    StatusButton {
         id: caffeineControl
         accent: controls.status.caffeineDuration !== 0 ? Theme.orange : Theme.barStatusIcon
         glyph: ""
@@ -109,7 +99,7 @@ RowLayout {
     StatusButton {
         glyph: ""
         hint: qsTr("Open Thunderbird")
-        primaryAction: () => controls.status.launch(["python3", controls.status.setup + "desktop-menu.py", "mail"])
+        primaryAction: () => controls.status.launch(["python3", controls.status.setup + "mail.py"])
     }
     StatusButton {
         id: wifiControl

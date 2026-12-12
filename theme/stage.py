@@ -71,15 +71,8 @@ def stage(source, destination):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content)
 
-    for component in ("waybar", "nwg-dock-hyprland"):
-        path = f"{component}/style.css"
-        write(path, css_colors(read(path)))
-        write(f"{component}/github-dark.css", styles)
-
-    bar_config = "waybar/config.jsonc"
-    write(bar_config, replace_hex(read(bar_config), {
-        "#89add7": "blue", "#a8c9ae": "green", "#ddb984": "yellow",
-    }, {role: f"#{hex_value}" for role, hex_value in palette.items()}))
+    write("nwg-dock-hyprland/style.css", css_colors(read("nwg-dock-hyprland/style.css")))
+    write("nwg-dock-hyprland/github-dark.css", styles)
 
     gtk = "gtk-4.0/gtk.css"
     if (source / gtk).is_file():
@@ -90,7 +83,7 @@ def stage(source, destination):
 
     write("hypr/github-dark.conf", hypr_colors)
     ui = read("hypr/desktop-ui.conf")
-    ui = ui.replace("rgba(89add7ff) rgba(b9afe0ff)", "$gh_blue $gh_orange")
+    ui = ui.replace("rgba(89add7ff) rgba(b9afe0ff)", "$gh_blue $gh_emphasis")
     ui = ui.replace("rgba(354967ff)", "$gh_border")
     if not ui.startswith("source = github-dark.conf\n"):
         ui = "source = github-dark.conf\n\n" + ui
@@ -102,21 +95,9 @@ def stage(source, destination):
 
     lock = {
         "111827": "base", "d9d0bf": "text", "89add7": "blue",
-        "b9afe0": "orange", "ddb984": "yellow", "e38c7c": "red", "192233": "surface",
+        "b9afe0": "emphasis", "ddb984": "yellow", "e38c7c": "red", "192233": "surface",
     }
-    launcher = {
-        "0a1427": "base", "d9d0bf": "text", "89add7": "blue",
-        "233651": "selection", "ddb984": "yellow",
-    }
-    notifications = {
-        "172744": "surface", "d9d0bf": "text", "89add7": "blue", "e38c7c": "red",
-    }
-    for path, colors in (
-        ("hypr/hyprlock.conf", lock),
-        ("fuzzel/fuzzel.ini", launcher),
-        ("mako/config", notifications),
-    ):
-        write(path, replace_hex(read(path), colors, palette))
+    write("hypr/hyprlock.conf", replace_hex(read("hypr/hyprlock.conf"), lock, palette))
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ WidgetPopup {
 
     title: page === "picker" ? qsTr("Force Quit an app") : qsTr("Ubuntu")
     implicitWidth: 296
-    headerIcon: "file://" + (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/waybar/icons/ubuntu-white.svg"
+    headerIcon: "file://" + (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/hypr/desktop.svg"
     alignLeft: true
 
     onVisibleChanged: {

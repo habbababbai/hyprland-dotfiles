@@ -124,6 +124,14 @@ WidgetPopup {
         onTriggered: mediaPanel.updateRoutes()
     }
 
+    component TransportButton: WidgetButton {
+        property bool primary: false
+        labelSize: primary ? 32 : 28
+        implicitWidth: primary ? 48 : 42
+        implicitHeight: 40
+        ink: !enabled ? Theme.muted : hovered || down ? Theme.blue : primary ? Theme.spotify : Theme.text
+    }
+
     component Detail: Text {
         Layout.fillWidth: true
         color: Theme.muted
@@ -184,12 +192,15 @@ WidgetPopup {
 
             RowLayout {
                 visible: mediaPanel.mini
-                WidgetButton {
+                TransportButton {
+                    primary: true
+                    Accessible.name: mediaPanel.player?.isPlaying ? qsTr("Pause") : qsTr("Play")
                     text: mediaPanel.player?.isPlaying ? "" : ""
                     enabled: mediaPanel.player?.canTogglePlaying ?? false
                     onClicked: mediaPanel.player.togglePlaying()
                 }
-                WidgetButton {
+                TransportButton {
+                    Accessible.name: qsTr("Next track")
                     text: ""
                     enabled: mediaPanel.player?.canGoNext ?? false
                     onClicked: mediaPanel.player.next()
@@ -202,17 +213,21 @@ WidgetPopup {
         Layout.alignment: Qt.AlignHCenter
         visible: !mediaPanel.mini
         spacing: 5
-        WidgetButton {
+        TransportButton {
+            Accessible.name: qsTr("Previous track")
             text: ""
             enabled: mediaPanel.player?.canGoPrevious ?? false
             onClicked: mediaPanel.player.previous()
         }
-        WidgetButton {
+        TransportButton {
+            primary: true
+            Accessible.name: mediaPanel.player?.isPlaying ? qsTr("Pause") : qsTr("Play")
             text: mediaPanel.player?.isPlaying ? "" : ""
             enabled: mediaPanel.player?.canTogglePlaying ?? false
             onClicked: mediaPanel.player.togglePlaying()
         }
-        WidgetButton {
+        TransportButton {
+            Accessible.name: qsTr("Next track")
             text: ""
             enabled: mediaPanel.player?.canGoNext ?? false
             onClicked: mediaPanel.player.next()

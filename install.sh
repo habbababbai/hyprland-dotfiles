@@ -5,7 +5,6 @@ repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 config_dir=${XDG_CONFIG_HOME:-"$HOME/.config"}
 desktop_data="$HOME/.local/share/hyprland-desktop"
 scripts_dir="$desktop_data/scripts"
-widgets_dir="$desktop_data/widgets-gtk"
 install_packages=true
 default_wallpaper=/usr/share/backgrounds/Resolute_Raccoon_Wallpaper_Dimmed_3840x2160.png
 wallpaper=
@@ -44,15 +43,24 @@ fi
 if "$install_packages"; then
     sudo apt-get --no-remove --no-upgrade install \
         hyprland hyprland-qtutils xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-        hyprpaper hypridle hyprlock wlsunset waybar fuzzel mako-notifier policykit-1-gnome \
-        network-manager-applet blueman cliphist nwg-clipman pavucontrol pulseaudio-utils \
+        hyprpaper hypridle hyprlock wlsunset policykit-1-gnome \
+        network-manager-applet blueman cliphist pavucontrol pulseaudio-utils \
         pipewire-bin wireplumber wl-clipboard grim slurp wf-recorder xdg-user-dirs libnotify-bin playerctl ghostty nautilus \
         ubuntu-wallpapers fonts-font-awesome fonts-firacode git python3 \
-        python3-gi gir1.2-gtk-4.0 gir1.2-gtk4layershell-1.0 libgtk4-layer-shell0 \
-        gnome-control-center libglib2.0-bin
+        python3-gi gir1.2-gdkpixbuf-2.0 \
+        gnome-control-center libglib2.0-bin libgtk-3-bin \
+        qt6-wayland qt6-svg-plugins qml6-module-qtqml qml6-module-qtqml-models \
+        qml6-module-qtqml-workerscript qml6-module-qtquick qml6-module-qtquick-layouts \
+        qml6-module-qtquick-controls qml6-module-qtquick-templates qml6-module-qtquick-window
+    bash "$repo_dir/install-quickshell.sh"
     bash "$repo_dir/install-dock.sh"
 fi
 
+qs="$HOME/.local/opt/quickshell-0.3.2/bin/qs"
+if [[ ! -x "$qs" ]]; then
+    qs=$(command -v qs) || { echo "Install Quickshell before using --config-only." >&2; exit 1; }
+fi
+"$qs" --version
 stage=$(mktemp -d)
 trap 'rm -rf -- "$stage"' EXIT
 cp -R -- "$repo_dir/config/." "$stage/"
@@ -105,15 +113,9 @@ for filename in ("hyprpaper.conf", "hyprlock.conf"):
     config.write_text(config.read_text().replace("@WALLPAPER@", str(wallpaper)))
 PY
 
-python3 - "$stage/waybar/config.jsonc" "$config_dir/waybar/icons" <<'RENDER_WAYBAR'
-import json
-from pathlib import Path
+python3 - "$stage/hypr/desktop.svg" <<'RENDER_LOGO'
 import sys
 from xml.etree import ElementTree
-
-config = Path(sys.argv[1])
-path = json.dumps(str(Path(sys.argv[2]).absolute()))[1:-1]
-config.write_text(config.read_text().replace("@WAYBAR_ICONS@", path))
 
 # Derive the monochrome mark from Ubuntu's installed artwork.
 svg_namespace = "http://www.w3.org/2000/svg"
@@ -123,8 +125,8 @@ root = logo.getroot()
 background = root.find(f"{{{svg_namespace}}}rect")
 if background is not None:
     root.remove(background)
-logo.write(config.parent / "icons/ubuntu-white.svg", encoding="utf-8")
-RENDER_WAYBAR
+logo.write(sys.argv[1], encoding="utf-8")
+RENDER_LOGO
 
 Hyprland --verify-config -c "$stage/hypr/hyprland.conf"
 
@@ -146,18 +148,7 @@ done < <(find "$stage" -type f -print0)
 
 install -d -- "$scripts_dir"
 install -m 755 -- "$repo_dir"/scripts/* "$scripts_dir/"
-install -d -- "$widgets_dir"
-for widget_file in "$repo_dir"/modules/widgets-gtk/*; do
-    case "$widget_file" in
-        *.py|*.css) install -m 644 -- "$widget_file" "$widgets_dir/" ;;
-        */preview|*/preview-*|*/waybar-*|*/switcher-shortcut)
-            if [[ -x "$widget_file" ]]; then
-                install -m 755 -- "$widget_file" "$widgets_dir/"
-            fi
-            ;;
-    esac
-done
-shell_dir="$desktop_data/shell-quickshell/config/quickshell/hyprland-desktop"
+shell_dir="$desktop_data/modules/shell-quickshell/config/quickshell/hyprland-desktop"
 install -d -- "$shell_dir"
 src="$repo_dir/modules/shell-quickshell/config/quickshell/hyprland-desktop"
 install -m 644 -- "$src"/*.qml "$src"/*.py "$src/qmldir" "$shell_dir/"

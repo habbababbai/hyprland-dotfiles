@@ -26,19 +26,3 @@ def outputs():
         volume = round(sum(channels) / (len(channels) * 655.36)) if channels else 0
         result.append(Output(sink["index"], sink["name"], sink["description"], volume, sink["mute"]))
     return tuple(result)
-
-
-def snapshot():
-    return command("pactl", "get-default-sink"), outputs()
-
-
-def volume(percent):
-    command("pactl", "set-sink-volume", "@DEFAULT_SINK@", f"{percent}%")
-
-
-def mute():
-    command("pactl", "set-sink-mute", "@DEFAULT_SINK@", "toggle")
-
-
-def select(name):
-    command("pactl", "set-default-sink", name)

@@ -77,6 +77,8 @@ PanelWindow {
     Rectangle {
         anchors.fill: parent
         color: bar.replacement ? Qt.alpha(Theme.base, 0.82) : Theme.base
+        border.width: 1
+        border.color: Qt.alpha(Theme.border, 0.94)
         radius: bar.replacement ? 14 : 8
 
 
@@ -155,7 +157,7 @@ PanelWindow {
                     anchors.centerIn: parent
                     width: Theme.barIconSize
                     height: Theme.barIconSize
-                    source: "file://" + (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/waybar/icons/ubuntu-white.svg"
+                    source: "file://" + (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/hypr/desktop.svg"
                 }
 
                 MouseArea {
@@ -382,7 +384,6 @@ PanelWindow {
                 StatusControls {
                     id: statusControls
                     status: bar.status
-                    nativeNotifications: !!bar.notifications
                     onOpenWidget: widget => bar.togglePopup(widget)
                 }
 

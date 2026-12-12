@@ -49,6 +49,8 @@ AnchoredPreviewPopup {
         Rectangle {
             anchors.fill: parent
             color: Qt.alpha(Theme.base, 0.94)
+            border.width: 1
+            border.color: Qt.alpha(Theme.border, 0.94)
             radius: 14
 
             ColumnLayout {

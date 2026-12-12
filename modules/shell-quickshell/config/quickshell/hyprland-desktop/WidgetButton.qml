@@ -5,6 +5,7 @@ Button {
     font.family: Theme.fontFamily
     id: button
 
+    property int labelSize: 13
     property bool leading: false
     property color ink: !enabled ? Theme.muted : down || checked ? Theme.orange : hovered ? Theme.blue : Theme.text
 
@@ -25,7 +26,7 @@ Button {
         text: button.text
         color: button.ink
         font.family: Theme.fontFamily
-        font.pixelSize: 13
+        font.pixelSize: button.labelSize
         horizontalAlignment: button.leading ? Text.AlignLeft : Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight

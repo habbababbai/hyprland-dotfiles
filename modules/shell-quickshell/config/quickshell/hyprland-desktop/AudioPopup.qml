@@ -58,7 +58,7 @@ WidgetPopup {
     ListView {
         id: outputs
         Layout.fillWidth: true
-        Layout.preferredHeight: Math.min(contentHeight, 220)
+        Layout.preferredHeight: Math.min(outputs.count * 28, 220)
         model: popup.outputs
         clip: true
         ScrollBar.vertical: ScrollBar {}

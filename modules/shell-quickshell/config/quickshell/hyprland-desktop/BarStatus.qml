@@ -8,15 +8,12 @@ import Quickshell.Services.SystemTray
 Scope {
     id: status
 
-    readonly property string widgets: Quickshell.shellPath("../../../../widgets-gtk/")
-    readonly property string setup: Quickshell.shellPath("../../../../scripts/")
+    readonly property string setup: Quickshell.shellPath("../../../../../scripts/")
     readonly property string nightLight: setup + "night-light.py"
     readonly property var audio: Pipewire.defaultAudioSink?.audio ?? null
     readonly property var battery: UPower.displayDevice
     readonly property var capture: captureStatus.result
-    readonly property var notifications: notificationStatus.result
     readonly property var night: nightStatus.result
-    // The preview leaves the existing Waybar tray host in charge.
     readonly property int trayCount: Quickshell.env("QS_DESKTOP_BAR") === "1"
         ? SystemTray.items.values.length : -1
     property string wifi: ""
@@ -104,7 +101,7 @@ Scope {
     Process {
         id: displayWorker
         stdinEnabled: true
-        command: ["python3", "-B", status.widgets + "display_mode_worker.py"]
+        command: ["python3", "-B", status.setup + "display-modes.py"]
         stdout: SplitParser {
             onRead: line => {
                 try {
@@ -127,13 +124,8 @@ Scope {
         }
     }
 
-    function launch(command, fallback) {
-        Quickshell.execDetached({
-            command: fallback
-                ? ["sh", "-c", 'runner=$1; script=$2; arg=$3; shift 3; "$@" && exit 0; if [ -n "$arg" ]; then exec "$runner" "$script" "$arg"; else exec "$runner" "$script"; fi',
-                   "bar-action", fallback[2] ?? "python3", fallback[0], fallback[1] ?? "", ...command]
-                : command
-        });
+    function launch(command) {
+        Quickshell.execDetached({command});
     }
 
     PwObjectTracker {
@@ -165,10 +157,6 @@ Scope {
     JsonStatus {
         id: captureStatus
         command: ["python3", "-B", status.setup + "capture.py", "status"]
-    }
-    JsonStatus {
-        id: notificationStatus
-        command: ["python3", "-B", status.widgets + "notification_badge.py"]
     }
     JsonStatus {
         id: nightStatus

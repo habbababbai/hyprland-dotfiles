@@ -26,5 +26,3 @@ sudo install -d /usr/share/nwg-dock-hyprland
 sudo cp -R -- images /usr/share/nwg-dock-hyprland/
 sudo cp -- config/* /usr/share/nwg-dock-hyprland/
 sudo install -m 0755 -D bin/nwg-dock-hyprland /usr/local/bin/nwg-dock-hyprland
-printf '\nFrom Ghostty in Hyprland, launch the dock with:\n'
-printf 'nwg-dock-hyprland -d -p bottom -a center -i 48 -mb 8 -c fuzzel\n'

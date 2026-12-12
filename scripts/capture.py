@@ -3,17 +3,18 @@ import json
 import os
 import shutil
 import subprocess
-import sys
 import time
 import uuid
 from datetime import datetime
 from pathlib import Path
 
-from runpy import run_path
+
+def read(*command):
+    return subprocess.check_output(command, text=True)
 
 
-helpers = run_path(str(Path(__file__).with_name("desktop-menu.py")))
-choose, read, run = (helpers[name] for name in ("choose", "read", "run"))
+def run(*command):
+    subprocess.run(command, check=True)
 
 
 UNIT = "hyprland-capture.service"
@@ -54,7 +55,7 @@ def notify(message):
     subprocess.run(["notify-send", "Screen Capture", message], check=False)
 
 
-def target(scope, monitors, window):
+def target(scope, monitors, window, display):
     if scope == "Selection":
         result = subprocess.run(["slurp"], capture_output=True, text=True, check=False)
         geometry = result.stdout.strip()
@@ -68,9 +69,9 @@ def target(scope, monitors, window):
         width, height = window["size"]
         return ("-g", f"{x},{y} {width}x{height}")
 
-    index = choose("Display › ", [monitor["name"] for monitor in monitors]) if len(monitors) > 1 else 0
-    if index is not None and monitors:
-        return ("-o", monitors[index]["name"])
+    for monitor in monitors:
+        if monitor["name"] == display or (not display and len(monitors) == 1):
+            return ("-o", monitor["name"])
     return None
 
 
@@ -83,9 +84,9 @@ def destination(video):
     return folder / f"{stamp}_{uuid.uuid4().hex[:8]}.{extension}"
 
 
-def capture_menu():
+def capture(action, display):
     if recording():
-        if choose("Recording › ", ["Stop recording", "Keep recording"]) == 0:
+        if action == "Stop recording":
             run("systemctl", "--user", "stop", UNIT)
             notify("Recording saved in Videos/Captures.")
         return
@@ -94,12 +95,11 @@ def capture_menu():
     monitors = json.loads(read("hyprctl", "-j", "monitors"))
     scopes = ["Display", "Window", "Selection"]
     actions = [f"Screenshot · {scope}" for scope in scopes] + [f"Record · {scope}" for scope in scopes]
-    index = choose("Screen Capture › ", actions)
-    if index is None:
+    if action not in actions:
         return
-
+    index = actions.index(action)
     video = index >= len(scopes)
-    options = target(scopes[index % len(scopes)], monitors, window)
+    options = target(scopes[index % len(scopes)], monitors, window, display)
     if options is None:
         return
     path = destination(video)
@@ -124,11 +124,16 @@ def capture_menu():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "status":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("action")
+    parser.add_argument("--display")
+    args = parser.parse_args()
+    if args.action == "status":
         print(json.dumps(status()))
     else:
         try:
-            capture_menu()
+            capture(args.action, args.display)
         except (OSError, subprocess.CalledProcessError) as error:
             notify(f"Capture failed: {error}")
             raise SystemExit(1) from error

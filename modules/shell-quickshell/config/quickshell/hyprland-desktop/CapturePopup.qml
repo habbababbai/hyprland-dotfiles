@@ -22,7 +22,7 @@ CenteredWidget {
     }
 
     function run(action, output) {
-        const command = ["python3", "-B", status.widgets + "capture_widget_action.py", action];
+        const command = ["python3", "-B", status.setup + "capture.py", action];
         if (output)
             command.push("--display", output);
         dismissed();
