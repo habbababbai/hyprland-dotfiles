@@ -1,6 +1,17 @@
 # Hyprland desktop for Ubuntu
 
-Quickshell runs the floating bar, launcher, notifications, window switcher and desktop widgets. The GitHub Dark palette pairs subtle graphite outlines with a light-to-deep blue border on focused windows. The bar reserves 44 pixels on each display, including the gap at the top.
+A GitHub Dark desktop with a floating Quickshell bar, a blue focus border and an auto-hiding dock.
+
+![Hyprland with Ghostty showing Fastfetch, the Quickshell calendar and an open dock](docs/screenshots/desktop.png)
+
+[Installation](#install-on-ubuntu-2604-lts) · [Keyboard shortcuts](BINDINGS.md) · [Personalization](#personalize)
+
+| Application search · Super+Space | Files · Super+E |
+| --- | --- |
+| ![Quickshell search results for Files](docs/screenshots/launcher.png) | ![GNOME Files with the dark GTK theme and blue focus outline](docs/screenshots/files.png) |
+
+<details>
+<summary>More screenshots · audio, timers, Spotify, system menu and capture</summary>
 
 | Audio | Caffeinate |
 | --- | --- |
@@ -13,6 +24,10 @@ Quickshell runs the floating bar, launcher, notifications, window switcher and d
 **Super+F9** opens Capture. Choose a screenshot or recording, then select the display, window or area to capture.
 
 ![Capture panel with display, window and selection controls](docs/screenshots/quickshell-capture.png)
+
+</details>
+
+The screenshots use a custom wallpaper, pinned apps and a demo Fastfetch layout. The installer keeps your existing wallpaper when possible. Pass `--wallpaper IMAGE` to choose another.
 
 ## Install on Ubuntu 26.04 LTS
 
