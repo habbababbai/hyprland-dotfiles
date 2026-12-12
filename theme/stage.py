@@ -90,7 +90,7 @@ def stage(source, destination):
 
     write("hypr/github-dark.conf", hypr_colors)
     ui = read("hypr/desktop-ui.conf")
-    ui = ui.replace("rgba(89add7ff) rgba(b9afe0ff)", "$gh_blue $gh_purple")
+    ui = ui.replace("rgba(89add7ff) rgba(b9afe0ff)", "$gh_blue $gh_orange")
     ui = ui.replace("rgba(354967ff)", "$gh_border")
     if not ui.startswith("source = github-dark.conf\n"):
         ui = "source = github-dark.conf\n\n" + ui
@@ -102,7 +102,7 @@ def stage(source, destination):
 
     lock = {
         "111827": "base", "d9d0bf": "text", "89add7": "blue",
-        "b9afe0": "purple", "ddb984": "yellow", "e38c7c": "red", "192233": "surface",
+        "b9afe0": "orange", "ddb984": "yellow", "e38c7c": "red", "192233": "surface",
     }
     launcher = {
         "0a1427": "base", "d9d0bf": "text", "89add7": "blue",

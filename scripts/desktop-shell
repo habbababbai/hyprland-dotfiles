@@ -1,0 +1,43 @@
+#!/bin/sh
+# Use the same config path for the running shell and all IPC clients.
+set -eu
+root="$HOME/.local/share/hyprland-desktop"
+cfg="$root/shell-quickshell/config/quickshell/hyprland-desktop/shell.qml"
+hypr="${XDG_CONFIG_HOME:-$HOME/.config}/hypr"
+qs="$HOME/.local/opt/quickshell-0.3.2/bin/qs"
+if [ ! -x "$qs" ]; then
+    qs=$(command -v qs || true)
+fi
+
+ipc() {
+    [ -n "$qs" ] && [ -f "$hypr/use-quickshell" ] &&
+        "$qs" -p "$cfg" ipc call "$@"
+}
+
+case "${1:-}" in
+    start)
+        if [ -f "$hypr/use-quickshell" ] && [ -x "$qs" ] && [ -r "$cfg" ]; then
+            QS_DESKTOP_BAR=1 QS_DESKTOP_NOTIFICATIONS=1 "$qs" -p "$cfg" || :
+        fi
+        if ! busctl --user status org.freedesktop.Notifications >/dev/null 2>&1; then
+            mako &
+        fi
+        for app in preview-app-launcher preview-window-switcher waybar-widget waybar-notifications preview-ubuntu; do
+            "$root/widgets-gtk/$app" --prewarm &
+        done
+        exec waybar ;;
+    next|previous|commit)
+        exec flock --close -w 2 "${XDG_RUNTIME_DIR:?}/desktop-switcher.lock" "$0" locked "$1" ;;
+    locked)
+        case "$2" in
+            next) set -- next cycle 1 ;;
+            previous) set -- previous cycle -1 ;;
+            commit) set -- commit commit ;;
+            *) exit 2 ;;
+        esac
+        action=$1
+        shift
+        ipc switcher "$@" || exec "$root/widgets-gtk/switcher-shortcut" "$action" ;;
+    toggle) ipc widgets toggle "$2" ;;
+    *) exit 2 ;;
+esac

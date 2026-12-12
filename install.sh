@@ -157,4 +157,8 @@ for widget_file in "$repo_dir"/modules/widgets-gtk/*; do
             ;;
     esac
 done
+shell_dir="$desktop_data/shell-quickshell/config/quickshell/hyprland-desktop"
+install -d -- "$shell_dir"
+src="$repo_dir/modules/shell-quickshell/config/quickshell/hyprland-desktop"
+install -m 644 -- "$src"/*.qml "$src"/*.py "$src/qmldir" "$shell_dir/"
 printf 'Save your work, log out, and select Hyprland at the login screen.\n'

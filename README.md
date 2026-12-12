@@ -1,10 +1,18 @@
 # Hyprland desktop for Ubuntu
 
-A GitHub Dark desktop with Waybar and standalone GTK4 widgets, a Fuzzel launcher and power menu, Mako notifications, and an auto-hiding dock. The theme also styles GTK 4 apps and Ghostty. See the [binding guide](BINDINGS.md) for keyboard and bar controls.
+A GitHub Dark desktop with a floating Quickshell bar, integrated widgets and notifications, and an auto-hiding dock. You can also keep the default Waybar, GTK4 and Mako setup. See the [binding guide](BINDINGS.md) for keyboard controls.
 
-## Screenshots
+## Quickshell
 
-Three views from a running Hyprland session.
+The bar and widgets have rounded, borderless surfaces. A light blue to orange-red gradient marks the focused window. Active controls use warm accents, and Spotify shows the current track in muted sage.
+
+| Audio output and volume | Caffeinate timers |
+| --- | --- |
+| ![Audio panel beneath the floating bar with a volume slider and two output devices](docs/screenshots/quickshell-audio.png) | ![Caffeinate menu with the indefinite hold selected and an orange cup in the bar](docs/screenshots/quickshell-caffeinate.png) |
+
+Select the speaker to change output or drag the volume slider. Right-click it to mute. In Tray, click an app or its ⋯ button to see the actions it publishes. Choose **Open application** for its default action. **Super+D** opens the launcher.
+
+## Waybar screenshots
 
 **Desktop**
 
@@ -31,6 +39,18 @@ bash install.sh
 The installer uses APT for the desktop packages, builds the pinned dock release if the dock is missing, and backs up replaced configs under your config directory. Your existing Ghostty settings and Hyprland `local.conf` are preserved. Use `--config-only` if all dependencies are already installed.
 
 Save your work and log out. Select **Hyprland** in the login-screen session menu and sign in.
+
+### Enable Quickshell
+
+After running the installer, provide Quickshell 0.3.2 with Hyprland, PipeWire, MPRIS, UPower, tray and notification support. The launcher checks `~/.local/opt/quickshell-0.3.2/bin/qs` and then `qs` on your session PATH. Install **FiraCode Nerd Font Mono** for the icons. The installer does not download Quickshell or the Nerd Font.
+
+Run the following command and sign out and back in.
+
+```bash
+touch "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/use-quickshell"
+```
+
+To return to Waybar and Mako, remove that marker and sign in again. The session also starts the fallback if Quickshell is missing or exits. The installed shell lives under `~/.local/share/hyprland-desktop/shell-quickshell`.
 
 ## Personalize
 
